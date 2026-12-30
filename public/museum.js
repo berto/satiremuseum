@@ -323,7 +323,9 @@ document.querySelectorAll('[data-contact]').forEach(button=>button.onclick=()=>{
 });
 
 try{
-  const response=await fetch('/collection.json');
+  const catalogue=new URL('/collection.json',import.meta.url);
+  catalogue.search=new URL(import.meta.url).search;
+  const response=await fetch(catalogue);
   if(!response.ok)throw new Error('Catalogue unavailable');
   all=await response.json();
   all.forEach(mount);

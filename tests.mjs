@@ -66,3 +66,11 @@ test('artistic credits lead, and the reference count reflects distinct links',()
   }
   for(const work of works)assert.equal(new Set(work.links.map(link=>link[1])).size,work.links.length,work.title);
 });
+test('assets and catalogue use the same release identifier',()=>{
+  const html=readFileSync('public/index.html','utf8');
+  const js=readFileSync('public/museum.js','utf8');
+  const ids=[...html.matchAll(/\/(?:icon\.svg|museum\.css|museum\.js)\?v=([a-z0-9]+)/g)].map(m=>m[1]);
+  assert.equal(ids.length,3);
+  assert.equal(new Set(ids).size,1);
+  assert.ok(js.includes('catalogue.search=new URL(import.meta.url).search'));
+});
