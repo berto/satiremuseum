@@ -79,8 +79,9 @@ function placeRefs(){
   list.style.top=(up?anchor.top-gap-list.offsetHeight:anchor.bottom+gap)+'px';
 }
 function references(w,detail){
-  const wrap=el('div','refs'), trigger=el('button','ref',w.links.length);
-  const list=el('ul','sources');
+  const wrap=el('span','refs'), trigger=el('button','ref',w.links.length);
+  const list=el('span','sources');
+  list.setAttribute('role','list');
   list.hidden=true;
   list.id=(detail?'detail-refs-':'refs-')+w.id;
   list.setAttribute('aria-label','Sources for '+w.title);
@@ -89,7 +90,8 @@ function references(w,detail){
   trigger.setAttribute('aria-label',w.links.length+' references for '+w.title);
   trigger.setAttribute('aria-expanded','false');
   for(const [label,url] of w.links){
-    const li=el('li'), a=el('a','',label);
+    const li=el('span'), a=el('a','',label);
+    li.setAttribute('role','listitem');
     a.href=url;
     a.target='_blank';
     a.rel='noopener noreferrer';
@@ -140,9 +142,14 @@ function caption(node,w,detail=false){
   const row=el('div','caption'), title=el('strong','',w.title);
   if(detail)title.id='detailTitle';
   row.append(title,el('span','date','('+(w.year||w.dateLabel||'year unknown')+')'));
-  const by=el('div','by',w.creator+' ');
-  by.append(references(w,detail));
-  node.replaceChildren(row,by,el('p','info',info(w)));
+  const by=el('div','by',w.creator);
+  const fields=info(w).split(' · '), last=fields.pop();
+  // Keep the count centred on the last piece of metadata, even on a wrapped line.
+  const details=el('div','info',fields.length?fields.join(' · ')+' · ':'');
+  const tail=el('span','info-tail');
+  tail.append(el('span','',last),references(w,detail));
+  details.append(tail);
+  node.replaceChildren(row,by,details);
   if(displayLabel(w))node.append(el('p','display-note',displayLabel(w)));
 }
 function mount(w,i){

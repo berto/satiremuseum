@@ -604,6 +604,37 @@
     "onDisplay": false
   },
   {
+    "id": "techno-parties",
+    "title": "Techno Parties",
+    "creator": "War and Peas (Elizabeth Pich & Jonathan Kunz)",
+    "year": 2020,
+    "paper": null,
+    "size": null,
+    "signed": null,
+    "numbered": null,
+    "edition": null,
+    "acquired": null,
+    "onDisplay": false,
+    "links": [
+      [
+        "Creator website",
+        "https://warandpeas.com/"
+      ],
+      [
+        "War and Peas archive",
+        "https://warandpeas.com/2020/08/30/2030/"
+      ],
+      [
+        "Best of 2020",
+        "https://warandpeas.com/best-of-2020/"
+      ]
+    ],
+    "alt": "A solitary figure sits outside a cave at sunset and misses techno parties.",
+    "width": 768,
+    "height": 859,
+    "keywords": "I miss techno 2030 dancing rave"
+  },
+  {
     "id": "regret-nothing",
     "title": "Regret Nothing",
     "creator": "War and Peas (Elizabeth Pich & Jonathan Kunz)",

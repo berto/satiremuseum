@@ -79,7 +79,9 @@ test('a print can be kept online when it is off display in Porto',()=>{
   for(const w of works){
     if('onDisplay' in w)assert.equal(typeof w.onDisplay,'boolean');
   }
-  const resume=works.find(w=>w.id==='resume');
-  assert.equal(resume.onDisplay,false);
-  assert.ok(readFileSync('public/art/'+resume.id+'.webp').length);
+  for(const id of ['resume','techno-parties']){
+    const print=works.find(w=>w.id===id);
+    assert.equal(print.onDisplay,false);
+    assert.ok(readFileSync('public/art/'+print.id+'.webp').length);
+  }
 });
