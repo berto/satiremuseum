@@ -6,29 +6,29 @@ const el = (tag, cls, text) => {
   return node;
 };
 
-const logo=$('#replay'), pupils=document.querySelectorAll('.pupil');
+// A single, small glance on entry. Only the pupils respond to the pointer.
+const brand=$('#brand');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let end;
-function play(){
-  clearTimeout(end);
-  logo.classList.remove('playing');
-  void logo.offsetWidth;
-  logo.classList.add('playing');
-  end=setTimeout(()=>logo.classList.remove('playing'),2800);
+let gazeFrame;
+function settle(){
+  cancelAnimationFrame(gazeFrame);
+  brand.style.removeProperty('--look-x');
+  brand.style.removeProperty('--look-y');
 }
-document.querySelectorAll('.glyph').forEach((g,i)=>g.style.setProperty('--delay',i*112+'ms'));
-logo.addEventListener('click',play);
-play();
-window.addEventListener('pointermove',ev=>{
-  if(reduced.matches||ev.pointerType==='touch'||scrollY>600)return;
-  const r=$('#brand').getBoundingClientRect();
-  for(const [i,p] of pupils.entries()){
-    const x=ev.clientX-(r.left+r.width*(347+124*i)/1250);
-    const y=ev.clientY-(r.top+r.height*135/254);
-    const k=1/Math.max(80,Math.hypot(x,y));
-    p.style.transform='translate('+x*k*10+'px,'+y*k*13+'px)';
-  }
-},{passive:true});
+brand.addEventListener('pointermove',ev=>{
+  if(reduced.matches||ev.pointerType!=='mouse')return;
+  cancelAnimationFrame(gazeFrame);
+  gazeFrame=requestAnimationFrame(()=>{
+    const r=brand.getBoundingClientRect();
+    const x=(ev.clientX-r.left)/r.width-409/1250;
+    const y=(ev.clientY-r.top)/r.height-135/254;
+    const k=1/Math.max(.35,Math.hypot(x,y));
+    brand.style.setProperty('--look-x',x*k*6+'px');
+    brand.style.setProperty('--look-y',y*k*6+'px');
+  });
+});
+brand.addEventListener('pointerleave',settle);
+reduced.addEventListener('change',settle);
 
 const tools=$('#controls'), search=$('#search'), filters=$('#filters'), query=$('#query'), options=$('#options');
 const viewer=$('#viewer'), contact=$('#contact'), grid=$('#gallery'), result=$('#results');
@@ -47,24 +47,100 @@ function info(w){
   return [w.paper||'Undocumented medium',w.size,
     w.signed==null?null:w.signed?'Signed':'Unsigned',
     w.numbered==null?w.edition:w.numbered?(w.edition?'Numbered, '+w.edition.toLowerCase():'Numbered'):'Unnumbered',
-    w.acquired?'Acquired '+dateFmt.format(new Date(w.acquired)):null].filter(Boolean).join(' · ');
+    w.acquired?'Acquired\u00a0'+dateFmt.format(new Date(w.acquired)).replaceAll(' ','\u00a0'):null].filter(Boolean).join(' · ');
 }
+// One disclosure per print. Pointer previews can be pinned with a click.
+let openRefs=null, closeTimer;
+function closeRefs(restore=false){
+  clearTimeout(closeTimer);
+  if(!openRefs)return;
+  const {trigger,list}=openRefs;
+  openRefs=null;
+  list.hidden=true;
+  trigger.setAttribute('aria-expanded','false');
+  if(restore)trigger.focus({preventScroll:true});
+}
+function placeRefs(){
+  if(!openRefs)return;
+  const {trigger,list}=openRefs;
+  const anchor=trigger.getBoundingClientRect();
+  const width=document.documentElement.clientWidth;
+  const height=document.documentElement.clientHeight;
+  if(anchor.bottom<0||anchor.top>height||anchor.right<0||anchor.left>width){
+    closeRefs();
+    return;
+  }
+  const gap=7, edge=12;
+  const below=height-anchor.bottom-edge-gap, above=anchor.top-edge-gap;
+  const up=list.scrollHeight+2>below&&above>below;
+  list.style.maxHeight=Math.max(0,up?above:below)+'px';
+  const left=anchor.left+(anchor.width-list.offsetWidth)/2;
+  list.style.left=Math.max(edge,Math.min(left,width-list.offsetWidth-edge))+'px';
+  list.style.top=(up?anchor.top-gap-list.offsetHeight:anchor.bottom+gap)+'px';
+}
+function references(w,detail){
+  const wrap=el('div','refs'), trigger=el('button','ref',w.links.length);
+  const list=el('ul','sources');
+  list.hidden=true;
+  list.id=(detail?'detail-refs-':'refs-')+w.id;
+  list.setAttribute('aria-label','Sources for '+w.title);
+  trigger.type='button';
+  trigger.setAttribute('aria-controls',list.id);
+  trigger.setAttribute('aria-label',w.links.length+' references for '+w.title);
+  trigger.setAttribute('aria-expanded','false');
+  for(const [label,url] of w.links){
+    const li=el('li'), a=el('a','',label);
+    a.href=url;
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+    a.setAttribute('aria-label',label+' (opens in new tab)');
+    a.append(el('span','','↗'));
+    li.append(a);
+    list.append(li);
+  }
+  wrap.append(trigger,list);
+  function show(pinned){
+    closeRefs();
+    openRefs={wrap,trigger,list,pinned};
+    trigger.setAttribute('aria-expanded','true');
+    list.hidden=false;
+    placeRefs();
+  }
+  trigger.onclick=()=>{
+    if(openRefs?.trigger===trigger&&openRefs.pinned)closeRefs();
+    else show(true);
+  };
+  wrap.addEventListener('pointerenter',ev=>{
+    if(ev.pointerType!=='mouse')return;
+    if(openRefs?.wrap===wrap)clearTimeout(closeTimer);
+    else if(!openRefs?.pinned)show(false);
+  });
+  wrap.addEventListener('pointerleave',ev=>{
+    if(ev.pointerType!=='mouse'||openRefs?.wrap!==wrap||openRefs.pinned)return;
+    closeTimer=setTimeout(()=>{
+      if(openRefs?.wrap===wrap&&!openRefs.pinned&&!list.contains(document.activeElement))closeRefs();
+    },200);
+  });
+  wrap.addEventListener('focusout',ev=>{
+    if(openRefs?.wrap===wrap&&!wrap.contains(ev.relatedTarget))closeRefs();
+  });
+  return wrap;
+}
+document.addEventListener('pointerdown',ev=>{
+  if(openRefs&&!openRefs.wrap.contains(ev.target))closeRefs();
+},true);
+window.addEventListener('resize',placeRefs);
+document.addEventListener('scroll',ev=>{
+  if(openRefs&&ev.target!==openRefs.list)placeRefs();
+},{capture:true,passive:true});
+viewer.addEventListener('close',()=>closeRefs());
+
 function caption(node,w,detail=false){
   const row=el('div','caption'), title=el('strong','',w.title);
   if(detail)title.id='detailTitle';
   row.append(title,el('span','date','('+(w.year||w.dateLabel||'year unknown')+')'));
-  const refs=el('span','refs');
-  w.links.forEach(([label,url],i)=>{
-    const a=el('a','ref',i+1);
-    a.href=url;
-    a.target='_blank';
-    a.rel='noopener noreferrer';
-    a.dataset.source=label;
-    a.setAttribute('aria-label',w.title+' — '+label+' (opens in new tab)');
-    refs.append(a);
-  });
-  const by=el('p','by',w.creator+' ');
-  by.append(refs);
+  const by=el('div','by',w.creator+' ');
+  by.append(references(w,detail));
   node.replaceChildren(row,by,el('p','info',info(w)));
 }
 function mount(w,i){
@@ -85,15 +161,14 @@ function mount(w,i){
   w.search=normal([w.title,w.creator,w.year,w.dateLabel,w.acquired,w.alt,w.keywords,info(w),...w.links.map(l=>l[0])].join(' '));
 }
 function render(){
+  closeRefs();
   const words=normal(query.value).split(' ').filter(Boolean);
   const active=selects.filter(s=>s.value);
   visible=all.filter(w=>words.every(word=>w.search.includes(word))&&selects.every((s,i)=>!s.value||s.value===fields[i][1](w)));
   const filtering=!!(active.length||words.length);
-  $('#total').textContent=visible.length;
   result.hidden=!filtering;
-  $('#results span').textContent=visible.length+' of '+all.length+' prints';
-  $('#options b').hidden=!active.length;
-  $('#options b').textContent=active.length;
+  $('#results span').textContent=visible.length+(visible.length===1?' match':' matches');
+  options.classList.toggle('has-filter',active.length>0);
   $('#empty').hidden=visible.length>0;
   let odd=false;
   visible.forEach((w,i)=>{
@@ -125,6 +200,11 @@ options.onclick=()=>toggle(options,filters);
 query.oninput=render;
 $('#results button').onclick=()=>{query.value='';selects.forEach(s=>{s.value='';s.classList.remove('active')});render()};
 document.addEventListener('keydown',e=>{
+  if(openRefs&&e.key==='Escape'){
+    e.preventDefault();
+    closeRefs(true);
+    return;
+  }
   if(contact.open)return;
   if(viewer.open){
     if(e.key==='ArrowRight')openWork(current+1);
@@ -143,6 +223,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 function openWork(i){
+  closeRefs();
   if(!visible.length)return;
   current=(i+visible.length)%visible.length;
   const w=visible[current], img=$('#viewer img');

@@ -44,3 +44,25 @@ test('www canonical redirect keeps query and path',async()=>{
   const res=await worker.fetch(new Request('https://www.gaggenheim.com/a?b=c'),{});
   assert.equal(res.headers.get('location'),'https://gaggenheim.com/a?b=c');
 });
+
+test('both signed This Is Fine editions have separate labels and artwork',()=>{
+  const works=JSON.parse(readFileSync('public/collection.json'));
+  const [short,full]=['first-two-panels','full-comic'].map(suffix=>
+    works.find(w=>w.id==='this-is-fine-'+suffix));
+  assert.match(short.title,/First Two Panels/);
+  assert.match(full.title,/Full Comic/);
+  assert.ok(short.width>short.height&&full.height>full.width);
+  assert.ok(short.signed&&full.signed);
+  assert.deepEqual([short.size,full.size],['24 × 13 in','12 × 18 in']);
+  assert.equal(short.acquired,full.acquired);
+});
+test('artistic credits lead, and the reference count reflects distinct links',()=>{
+  const works=JSON.parse(readFileSync('public/collection.json'));
+  const labels=new Set(works.map(w=>w.creator));
+  for(const name of ['War and Peas','Beetle Moses','Cupcake Logic','They Can Talk',
+    'The Perry Bible Fellowship','Hoodfinch','Twonks','After Death Comics']){
+    assert.ok([...labels].some(credit=>credit.startsWith(name+' (')),name);
+    assert.ok(![...labels].some(credit=>credit.endsWith('('+name+')')));
+  }
+  for(const work of works)assert.equal(new Set(work.links.map(link=>link[1])).size,work.links.length,work.title);
+});

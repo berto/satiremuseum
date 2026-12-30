@@ -1,7 +1,7 @@
 [
   {
     "id": "this-is-fine-first-two-panels",
-    "title": "This Is Fine",
+    "title": "This Is Fine, First Two Panels",
     "creator": "KC Green",
     "year": 2013,
     "paper": "Archival matte paper",
@@ -31,12 +31,12 @@
     "alt": "A dog in a burning room sits at a table with coffee and says “This is fine.”",
     "width": 570,
     "height": 276,
-    "keywords": "This is Fine - First Two Panels"
+    "keywords": "Two-panel print mini strip ministrip Gunshow #648"
   },
   {
     "id": "no-take-only-throw",
     "title": "No Take, Only Throw",
-    "creator": "Anelle Villabona (Cupcake Logic)",
+    "creator": "Cupcake Logic (Anelle Villabona)",
     "year": 2015,
     "paper": null,
     "size": "A4",
@@ -95,7 +95,7 @@
   {
     "id": "bluebird-you-made-this-made",
     "title": "Made",
-    "creator": "Jimmy Craig (They Can Talk)",
+    "creator": "They Can Talk (Jimmy Craig)",
     "year": 2026,
     "paper": null,
     "size": null,
@@ -125,7 +125,7 @@
   {
     "id": "punch-bout",
     "title": "Punch Bout",
-    "creator": "Nicholas Gurewitch (The Perry Bible Fellowship)",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
     "year": 2008,
     "paper": "Glossy archival photo paper",
     "size": "9.5 × 12 in",
@@ -243,7 +243,7 @@
   {
     "id": "how-are-you",
     "title": "How Are You?",
-    "creator": "David Finch (Hoodfinch)",
+    "creator": "Hoodfinch (David Finch)",
     "year": 2021,
     "paper": "Heavyweight uncoated paper",
     "size": "12.8 × 15.8 in",
@@ -297,7 +297,7 @@
   {
     "id": "why-neck-hurt",
     "title": "why neck hurt",
-    "creator": "Steve Nelson (Twonks)",
+    "creator": "Twonks (Steve Nelson)",
     "year": 2024,
     "paper": "350 gsm paper",
     "size": "21 × 21 cm",
@@ -352,7 +352,7 @@
   {
     "id": "goose-leader",
     "title": "Predicament",
-    "creator": "Jimmy Craig (They Can Talk)",
+    "creator": "They Can Talk (Jimmy Craig)",
     "year": 2021,
     "paper": null,
     "size": null,
@@ -487,7 +487,7 @@
   {
     "id": "nostalgic",
     "title": "Nostalgic",
-    "creator": "David Finch (Hoodfinch)",
+    "creator": "Hoodfinch (David Finch)",
     "year": 2025,
     "paper": "Heavyweight uncoated paper",
     "size": "12.8 × 15.8 in",
@@ -516,7 +516,7 @@
   {
     "id": "goldilocks-and-the-three-bears-descriptive-title",
     "title": "Goldilocks and the Three Bears",
-    "creator": "Aidee Sea (After Death Comics)",
+    "creator": "After Death Comics (Aidee Sea)",
     "year": null,
     "paper": null,
     "size": "5 × 7 in",
@@ -569,12 +569,13 @@
     ],
     "alt": "The full six panels of the dog drinking coffee in a burning room, from Gunshow.",
     "width": 600,
-    "height": 887
+    "height": 887,
+    "keywords": "Full six-panel comic Gunshow #648"
   },
   {
     "id": "resume",
     "title": "Resume",
-    "creator": "Steve Nelson (Twonks)",
+    "creator": "Twonks (Steve Nelson)",
     "year": null,
     "dateLabel": "by 2024",
     "paper": "350 gsm paper",
@@ -714,7 +715,7 @@
   {
     "id": "i-dont-have-kids",
     "title": "I Don't Have Kids",
-    "creator": "David Finch (Hoodfinch)",
+    "creator": "Hoodfinch (David Finch)",
     "year": 2021,
     "paper": "Heavyweight uncoated paper",
     "size": "12.8 × 15.8 in",
@@ -819,7 +820,7 @@
   {
     "id": "how-to-sell-your-art",
     "title": "How To Sell Your Art",
-    "creator": "David Finch (Hoodfinch)",
+    "creator": "Hoodfinch (David Finch)",
     "year": 2026,
     "paper": "Heavyweight uncoated paper",
     "size": "12.8 × 15.8 in",
@@ -961,7 +962,7 @@
   {
     "id": "work-with-children",
     "title": "Work with Children",
-    "creator": "Steve Nelson (Twonks)",
+    "creator": "Twonks (Steve Nelson)",
     "year": null,
     "dateLabel": "by 2024",
     "paper": "350 gsm paper",

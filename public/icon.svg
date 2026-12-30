@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-33 -33 66 66"><g transform="rotate(13)"><g stroke="#11100f" stroke-linecap="round">
- <circle r="30" fill="#ffdd24" stroke-width="4"/>
- <g class="blink" fill="#11100f" stroke="none"><ellipse cx="-9.5" cy="-6" rx="3.3" ry="7"/><ellipse cx="9.5" cy="-6" rx="3.3" ry="7"/></g>
- <path class="mouth" d="M-17 5C-11 21 11 21 17 5M-19 6l4-2M19 6l-4-2" stroke-width="3.6" fill="none"/>
-</g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 54 168 168"><style>@media(prefers-color-scheme:dark){path,circle{fill:white}}</style><path id="g" fill-rule="evenodd" d="M116 58V162C116 201 95 221 56 221C28 221 8 209 4 184L38 181C41 191 48 195 59 195C75 195 83 186 83 169V155C76 165 65 171 50 171C21 171 2 147 2 114C2 80 22 55 51 55C67 55 78 62 84 72V58ZM34 113C34 131 44 143 59 143S84 131 84 113C84 95 74 83 59 83S34 95 34 113Z"/><circle cx="59" cy="115" r="14"/></svg>
