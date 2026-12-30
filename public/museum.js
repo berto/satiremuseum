@@ -188,15 +188,16 @@ viewer.addEventListener('close',()=>closeRefs());
 
 const displayLabel=w=>w.onDisplay===false?'Not on display':'';
 // The catalogue keeps source-specific uncertainty; the compact label displays
-// just the year, with a descriptive tooltip and screen-reader equivalent.
+// a confirmed year or Unknown, with the qualified evidence in a tooltip
+// and screen-reader equivalent.
 function publicationLabel(w){
   const uncertain=typeof w.dateLabel==='string'&&w.dateLabel.match(/\d{4}/);
   const year=w.year||uncertain?.[0];
   const label=el('span','date');
   const visible=el('span');
-  const dot=el('span','date-dot','•');
+  const dot=el('span','date-dot');
   dot.setAttribute('aria-hidden','true');
-  visible.append(dot,document.createTextNode(' '+(year||'year unknown')));
+  visible.append(dot,document.createTextNode(' '+(w.year||'Unknown')));
   visible.setAttribute('aria-hidden','true');
   const meaning=w.year?(w.published?'Published '+w.published:'Published '+w.year):
     uncertain?(w.dateLabel.startsWith('by ')?'Known to exist by '+year+'; original publication year unconfirmed.':'Approximate publication year '+year+'.'):'Publication year unknown.';

@@ -168,11 +168,13 @@ test('catalogue captions keep date uncertainty, add ten pixels of row gap and us
   const js=readFileSync('public/museum.js','utf8');
   const css=readFileSync('public/museum.css','utf8');
   assert.match(html,/A micro-museum of Memes and Comics<br>located in Porto, Portugal\./);
-  assert.ok(js.includes("el('span','date-dot','•')"));
+  assert.ok(js.includes("el('span','date-dot')"));
   assert.ok(js.includes("dot.setAttribute('aria-hidden','true')"));
-  assert.ok(js.includes("document.createTextNode(' '+(year||'year unknown'))"));
-  assert.ok(css.includes('.caption .date{color:#767676'));
-  assert.ok(css.includes('.caption .date-dot{color:#bcbcbc}'));
+  assert.ok(js.includes("document.createTextNode(' '+(w.year||'Unknown'))"));
+  assert.ok(css.includes('.caption .date{color:#bcbcbc'));
+  assert.ok(css.includes('.caption .date-dot{display:inline-block;width:3px;height:3px;background:currentColor'));
+  assert.ok(css.includes('@media(prefers-contrast:more)'));
+  assert.ok(css.includes('@media(forced-colors:active)'));
   assert.ok(js.includes('original publication year unconfirmed'));
   assert.ok(css.includes('clamp(60px,calc(5.7vw + 10px),104px)'));
   assert.ok(css.includes('#gallery{row-gap:54px}'));
@@ -195,4 +197,16 @@ test('only the right pupil lands at ninety percent then rebounds for the final t
   assert.ok(css.includes('77.5%{opacity:1;transform:translate(calc(var(--start-x)*.1 + var(--end-x)*.9),113px) scale(1.24,.76)}'));
   assert.ok(css.includes('80%{opacity:1;transform:translate(calc(var(--start-x)*.1 + var(--end-x)*.9),113px) scale(1)}'));
   assert.ok(css.includes('.intro[data-expression=blast] .survivor-right{animation-name:ink-survivor-bounce}'));
+});
+
+test('unverified dates display Unknown without overwriting source evidence and off-display works use a red pill',()=>{
+  const js=readFileSync('public/museum.js','utf8');
+  const css=readFileSync('public/museum.css','utf8');
+  const works=JSON.parse(readFileSync('public/collection.json'));
+  assert.ok(js.includes("document.createTextNode(' '+(w.year||'Unknown'))"));
+  assert.ok(js.includes('original publication year unconfirmed'));
+  assert.deepEqual(works.filter(w=>w.onDisplay===false).map(w=>w.id).sort(),['resume','techno-parties']);
+  assert.ok(css.includes('.display-note{display:inline-block;'));
+  assert.ok(css.includes('border-radius:999px;background:#fae8e8;color:#8d3c42'));
+  assert.ok(!css.includes('.display-note:before'));
 });
