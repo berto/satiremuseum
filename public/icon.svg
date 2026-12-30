@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-33 -33 66 66"><g transform="rotate(13)"><g stroke="#11100f" stroke-linecap="round">
+ <circle r="30" fill="#ffdd24" stroke-width="4"/>
+ <g class="blink" fill="#11100f" stroke="none"><ellipse cx="-9.5" cy="-6" rx="3.3" ry="7"/><ellipse cx="9.5" cy="-6" rx="3.3" ry="7"/></g>
+ <path class="mouth" d="M-17 5C-11 21 11 21 17 5M-19 6l4-2M19 6l-4-2" stroke-width="3.6" fill="none"/>
+</g></g></svg>
