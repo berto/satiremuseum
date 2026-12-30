@@ -145,7 +145,7 @@ function references(w,detail){
     a.target='_blank';
     a.rel='noopener noreferrer';
     a.setAttribute('aria-label',label+' (opens in new tab)');
-    a.append(el('span','','↗'));
+    a.append($('footer button svg').cloneNode(true));
     li.append(a);
     list.append(li);
   }
@@ -226,7 +226,6 @@ function render(){
   const filtering=!!(active.length||words.length);
   result.hidden=!filtering;
   $('#results span').textContent=visible.length+(visible.length===1?' match':' matches');
-  options.classList.toggle('has-filter',active.length>0||sort.value!=='author-title');
   $('#empty').hidden=visible.length>0;
   let odd=false;
   visible.forEach((w,i)=>{

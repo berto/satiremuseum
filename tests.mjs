@@ -145,3 +145,20 @@ test('Duty Calls uses the native 2x scan and the xkcd gallery has a native-size 
   assert.deepEqual([work.width,work.height],[601,659]);
   assert.match(readFileSync('public/museum.css','utf8'),/\.xkcd-art \.stage img\{max-width:min\(94%,var\(--art-width\)\)/);
 });
+
+test('the surviving dots travel on arcs, preserve their final gg position and use the existing blast timing',()=>{
+  const css=readFileSync('public/museum.css','utf8');
+  assert.match(css,/--start-x:437px;--end-x:347px;--arc-height:84px/);
+  assert.match(css,/--start-x:813px;--end-x:471px;--arc-height:125px/);
+  assert.match(css,/50%\{opacity:1;transform:translate\(calc\(var\(--start-x\)\*0.5 \+ var\(--end-x\)\*0.5\),calc\(109px - var\(--arc-height\)\*1\)\)/);
+  assert.match(css,/animation:ink-survivor .8s linear both/);
+});
+test('reference links reuse the footer arrow and sort or filter no longer has an indicator dot',()=>{
+  const html=readFileSync('public/index.html','utf8');
+  const js=readFileSync('public/museum.js','utf8');
+  const css=readFileSync('public/museum.css','utf8');
+  assert.match(html,/footer>[\s\S]*?<path d="m6 18 12-12M6 6h12v12"/);
+  assert.match(js,/a.append\(\$\('footer button svg'\).cloneNode\(true\)\)/);
+  assert.ok(!js.includes('↗'));
+  assert.ok(!js.includes('has-filter')&&!css.includes('has-filter'));
+});

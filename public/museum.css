@@ -26,8 +26,8 @@ header p{font-size:clamp(18px,1.58vw,24px);letter-spacing:-.037em;line-height:1.
 .pencil-line{stroke-width:8;stroke-dasharray:100;stroke-dashoffset:0}
 .pupil-pencil{stroke-width:3;transform-box:fill-box;transform-origin:center}
 .rage-shard{transform-box:fill-box;transform-origin:center}
-.survivor-left{--start-x:437px;--end-x:347px}
-.survivor-right{--start-x:813px;--end-x:471px}
+.survivor-left{--start-x:437px;--end-x:347px;--arc-height:84px}
+.survivor-right{--start-x:813px;--end-x:471px;--arc-height:125px}
 .survivor{transform:translate(var(--end-x),113px)}
 @keyframes rise{
  from{transform:translateY(calc(50vh - var(--heading-top) - 50%));transform:translateY(calc(50dvh - var(--heading-top) - 50%))}
@@ -42,7 +42,17 @@ header p{font-size:clamp(18px,1.58vw,24px);letter-spacing:-.037em;line-height:1.
 @keyframes pupil-plop{0%{opacity:0;transform:scale(.3)}24%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
 @keyframes ghost-ink{0%{opacity:0}30%,100%{opacity:.24}}
 @keyframes fly-apart{0%{opacity:1;transform:translate(0,0) rotate(0)}13%{opacity:1;transform:translate(calc(var(--dx)*.18),calc(var(--dy)*.18)) rotate(calc(var(--spin)*.18))}55%{opacity:1;animation-timing-function:linear}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin)) scale(.68)}}
-@keyframes ink-survivor{0%{opacity:1;transform:translate(var(--start-x),105px) scale(1.75)}24%{opacity:1;transform:translate(calc(var(--start-x)*.8 + var(--end-x)*.2),102px) scale(1.2)}100%{opacity:1;transform:translate(var(--end-x),113px) scale(1)}}
+@keyframes ink-survivor{
+ 0%{opacity:1;transform:translate(var(--start-x),105px) scale(1.75)}
+ 12.5%{opacity:1;transform:translate(calc(var(--start-x)*0.875 + var(--end-x)*0.125),calc(106px - var(--arc-height)*0.4375)) scale(1.502)}
+ 25%{opacity:1;transform:translate(calc(var(--start-x)*0.75 + var(--end-x)*0.25),calc(107px - var(--arc-height)*0.75)) scale(1.316)}
+ 37.5%{opacity:1;transform:translate(calc(var(--start-x)*0.625 + var(--end-x)*0.375),calc(108px - var(--arc-height)*0.9375)) scale(1.183)}
+ 50%{opacity:1;transform:translate(calc(var(--start-x)*0.5 + var(--end-x)*0.5),calc(109px - var(--arc-height)*1)) scale(1.094)}
+ 62.5%{opacity:1;transform:translate(calc(var(--start-x)*0.375 + var(--end-x)*0.625),calc(110px - var(--arc-height)*0.9375)) scale(1.040)}
+ 75%{opacity:1;transform:translate(calc(var(--start-x)*0.25 + var(--end-x)*0.75),calc(111px - var(--arc-height)*0.75)) scale(1.012)}
+ 87.5%{opacity:1;transform:translate(calc(var(--start-x)*0.125 + var(--end-x)*0.875),calc(112px - var(--arc-height)*0.4375)) scale(1.001)}
+ 100%{opacity:1;transform:translate(var(--end-x),113px) scale(1)}
+}
 @keyframes blaze{0%,100%{transform:scale(.97,1.02) rotate(-3deg)}50%{transform:scale(1.04,1.13) rotate(3deg)}}
 @keyframes quake{0%,100%{transform:translate(-5px,0) rotate(-2deg)}50%{transform:translate(5px,-2px) rotate(2deg)}}
 
@@ -81,7 +91,7 @@ header p{font-size:clamp(18px,1.58vw,24px);letter-spacing:-.037em;line-height:1.
  .intro[data-expression=blast] #blast-scene{opacity:1}
  .intro[data-expression=blast] .rage-shard{animation:fly-apart .8s cubic-bezier(.12,.58,.34,1) both}
  .intro[data-expression=blast] #dot-survivors,.intro[data-expression=dots] #dot-survivors{opacity:1}
- .intro[data-expression=blast] .survivor{animation:ink-survivor .8s cubic-bezier(.22,.74,.36,1) both}
+ .intro[data-expression=blast] .survivor{animation:ink-survivor .8s linear both}
  .intro[data-expression=word] #dot-survivors{opacity:0;transition:opacity .23s ease-out}
  .pupil{transition:transform .4s ease-out}
  .tools button,.ref{transition:background .15s,color .15s}
@@ -95,7 +105,6 @@ h2{font-size:22px;letter-spacing:-.045em;line-height:1.3;font-weight:600}
 .tools button{width:44px;height:44px;justify-content:center;color:#81817e;border-radius:50%;position:relative}
 .tools button svg:not(#brand){stroke-width:1.55}
 .tools button[aria-expanded=true]{background:#f3f3f2;color:#333}
-.tools .has-filter:after{content:'';position:absolute;bottom:4px;width:4px;height:4px;background:currentColor;border-radius:50%}
 #search{gap:14px;padding:17px 0}
 #search input{padding:0;min-width:0;flex:1;background:none;outline:none;border:none;appearance:none;font-size:21px;letter-spacing:-.03em}
 #search button{padding:6px}
@@ -135,7 +144,7 @@ figcaption{margin-top:18px;letter-spacing:-.022em}
 .ref[aria-expanded=true]{background:#dddeda;color:#161615}
 .sources{display:block;position:fixed;z-index:10;list-style:none;padding:5px;margin:0;width:min(232px,calc(100vw - 24px));border-radius:12px;border:1px solid #e4e4e1;background:white;box-shadow:0 5px 25px #15151117,0 1px 3px #1515110b;overflow:auto;overscroll-behavior:contain}
 .sources a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:8px 11px;border-radius:7px;color:#262624;text-decoration:none;font-size:14px;letter-spacing:-.014em;line-height:1.25}
-.sources a span{color:#777;font-size:16px}
+.sources a svg:not(#brand){width:17px;height:17px}
 .sources a:hover,.sources a:focus-visible{background:#f4f4f2;outline-offset:-2px}
 @media(pointer:coarse){.sources a{min-height:44px}.ref{min-width:21px;height:21px}.ref:after{inset:-10px}}
 footer{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:clamp(76px,10vw,160px);padding:36px 0 70px;border-top:1px solid var(--line);font-size:16px;letter-spacing:-.02em}
