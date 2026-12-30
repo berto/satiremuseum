@@ -168,7 +168,11 @@ test('catalogue captions keep date uncertainty, add ten pixels of row gap and us
   const js=readFileSync('public/museum.js','utf8');
   const css=readFileSync('public/museum.css','utf8');
   assert.match(html,/A micro-museum of Memes and Comics<br>located in Porto, Portugal\./);
-  assert.ok(js.includes("'• '+(year||'year unknown')"));
+  assert.ok(js.includes("el('span','date-dot','•')"));
+  assert.ok(js.includes("dot.setAttribute('aria-hidden','true')"));
+  assert.ok(js.includes("document.createTextNode(' '+(year||'year unknown'))"));
+  assert.ok(css.includes('.caption .date{color:#767676'));
+  assert.ok(css.includes('.caption .date-dot{color:#bcbcbc}'));
   assert.ok(js.includes('original publication year unconfirmed'));
   assert.ok(css.includes('clamp(60px,calc(5.7vw + 10px),104px)'));
   assert.ok(css.includes('#gallery{row-gap:54px}'));

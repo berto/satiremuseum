@@ -193,7 +193,10 @@ function publicationLabel(w){
   const uncertain=typeof w.dateLabel==='string'&&w.dateLabel.match(/\d{4}/);
   const year=w.year||uncertain?.[0];
   const label=el('span','date');
-  const visible=el('span','','• '+(year||'year unknown'));
+  const visible=el('span');
+  const dot=el('span','date-dot','•');
+  dot.setAttribute('aria-hidden','true');
+  visible.append(dot,document.createTextNode(' '+(year||'year unknown')));
   visible.setAttribute('aria-hidden','true');
   const meaning=w.year?(w.published?'Published '+w.published:'Published '+w.year):
     uncertain?(w.dateLabel.startsWith('by ')?'Known to exist by '+year+'; original publication year unconfirmed.':'Approximate publication year '+year+'.'):'Publication year unknown.';
