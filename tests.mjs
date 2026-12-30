@@ -221,3 +221,25 @@ test('artwork is displayed without a clickable viewer, leaving references and co
   assert.ok(!css.includes('cursor:zoom'));
   assert.ok(js.includes('references(w)')&&html.includes('id="contact"')&&js.includes("contact.querySelector('.dismiss')"));
 });
+
+test('PBF order covers exactly eighteen distinct signed artworks and dates',()=>{
+  const works=JSON.parse(readFileSync('public/collection.json'));
+  const pbf=works.filter(w=>w.creator==='The Perry Bible Fellowship (Nicholas Gurewitch)');
+  assert.equal(works.length,60);
+  assert.equal(pbf.length,18);
+  assert.equal(pbf.filter(w=>w.id==='punch-bout').length,1);
+  for(const w of pbf){
+    assert.equal(w.signed,true);
+    assert.equal(w.acquired,'2022-02-18');
+    assert.ok(w.links.some(([,url])=>url.startsWith('https://pbfcomics.com/comics/')));
+    if(w.id!=='punch-bout'){assert.equal(w.paper,null);assert.equal(w.size,null);}
+  }
+});
+test('filter panel has one filter-only icon, retains sort and live match count at the bottom',()=>{
+  const html=readFileSync('public/index.html','utf8');
+  const js=readFileSync('public/museum.js','utf8');
+  assert.match(html,/id="options".*<path d="M3 5h18l-7 8v5l-4 2v-7z"/);
+  assert.match(html,/<p id="filter-count" aria-live="polite"><\/p>/);
+  assert.match(js,/filters\.insertBefore\(label,filterCount\)/);
+  assert.match(js,/filterCount\.textContent=visible\.length===all\.length/);
+});

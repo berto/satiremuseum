@@ -53,7 +53,7 @@ reduced.addEventListener('change',settle);
 
 const tools=$('#controls'), search=$('#search'), filters=$('#filters'), query=$('#query'), options=$('#options');
 const contact=$('#contact'), grid=$('#gallery'), result=$('#results');
-const sort=$('#sort');
+const sort=$('#sort'), filterCount=$('#filter-count');
 const collator=new Intl.Collator('en',{sensitivity:'base',numeric:true});
 const normal=str=>str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const yesNo=v=>v==null?'Unknown':v?'Yes':'No';
@@ -239,6 +239,7 @@ function render(){
   visible=all.filter(w=>words.every(word=>w.search.includes(word))&&selects.every((s,i)=>!s.value||s.value===fields[i][1](w))).sort(compareWorks);
   const filtering=!!(active.length||words.length);
   result.hidden=!filtering;
+  filterCount.textContent=visible.length===all.length?all.length+(all.length===1?' work':' works'):visible.length+' of '+all.length+' works';
   $('#results span').textContent=visible.length+(visible.length===1?' match':' matches');
   $('#empty').hidden=visible.length>0;
   let odd=false;
@@ -310,7 +311,7 @@ function loadFilters(){
     }
     select.onchange=()=>{select.classList.toggle('active',!!select.value);render()};
     label.append(select);
-    filters.append(label);
+    filters.insertBefore(label,filterCount);
     selects.push(select);
   }
 }

@@ -6,11 +6,11 @@
 <title>Gaggenheim - Memes Museum</title>
 <meta name="description" content="A micro-museum of Memes and Comics located in Porto, Portugal. Explore the collection of signed prints.">
 <link rel="canonical" href="https://gaggenheim.com/">
-<link rel="icon" href="/icon.svg?v=20261230galleryonly" type="image/svg+xml">
-<link rel="stylesheet" href="/museum.css?v=20261230galleryonly">
+<link rel="icon" href="/icon.svg?v=20261230pbf60" type="image/svg+xml">
+<link rel="stylesheet" href="/museum.css?v=20261230pbf60">
 <link rel="preload" href="/art/goldilocks-and-the-three-bears-descriptive-title.webp" as="image">
 <link rel="preload" href="/art/thought-leader.webp" as="image">
-<script src="/museum.js?v=20261230galleryonly" type="module"></script>
+<script src="/museum.js?v=20261230pbf60" type="module"></script>
 </head>
 <body class="intro">
 <header>
@@ -124,11 +124,11 @@
    <div id="results" hidden><span class="sr" role="status"></span><button>Clear all</button></div>
    <div class="tools">
     <button id="find" aria-label="Search" aria-controls="search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.3 5.3"/></svg></button>
-    <button id="options" aria-label="Sort and filters" title="Sort and filters" aria-controls="filters" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h10M3 10h8M3 15h6M18 3v18m-3-15 3-3 3 3m-6 12 3 3 3-3"/></svg></button>
+    <button id="options" aria-label="Sort and filters" title="Sort and filters" aria-controls="filters" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg></button>
    </div>
   </div>
   <div id="search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.3 5.3"/></svg><input type="search" id="query" placeholder="Search the collection" aria-label="Search the collection" autocomplete="off" spellcheck="false"><button aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
-  <div id="filters" hidden><label class="sort-owner">Sort by<select id="sort"><option value="title">Title (A–Z)</option><option value="author-title" selected>Author (A–Z), then title (A–Z)</option><option value="author-date">Author, then publication date</option><option value="collection-recent">Collection (recent first)</option><option value="collection-oldest">Collection (oldest first)</option></select></label></div>
+  <div id="filters" hidden><label class="sort-owner">Sort by<select id="sort"><option value="title">Title (A–Z)</option><option value="author-title" selected>Author (A–Z), then title (A–Z)</option><option value="author-date">Author, then publication date</option><option value="collection-recent">Collection (recent first)</option><option value="collection-oldest">Collection (oldest first)</option></select></label><p id="filter-count" aria-live="polite"></p></div>
  </section>
  <div id="gallery" aria-label="Collection of prints"><noscript>Please enable JavaScript to view the collection.</noscript></div>
  <div id="empty" hidden><h2>No matching prints</h2><p>Try a different word or clear your filters.</p></div>

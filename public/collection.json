@@ -132,7 +132,7 @@
     "signed": true,
     "numbered": null,
     "edition": "Open edition",
-    "acquired": null,
+    "acquired": "2022-02-18",
     "links": [
       [
         "Creator website",
@@ -1259,5 +1259,493 @@
     "width": 577,
     "height": 628,
     "keywords": ""
+  },
+  {
+    "id": "pbf-shocked",
+    "title": "Shocked",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": 2018,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Shocked",
+        "https://pbfcomics.com/comics/shocked/"
+      ],
+      [
+        "Buy signed print from author’s website",
+        "https://pbfcomicshop.com/products/shocked-small-print"
+      ],
+      [
+        "Know Your Meme",
+        "https://knowyourmeme.com/photos/1367721-perry-bible-fellowship"
+      ]
+    ],
+    "alt": "Two electrical socket-shaped figures see a plug-shaped figure arrive on a motorcycle.",
+    "width": 800,
+    "height": 1112,
+    "published": "2018-04-30"
+  },
+  {
+    "id": "pbf-bee",
+    "title": "Bee",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": null,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Bee",
+        "https://pbfcomics.com/comics/bee/"
+      ]
+    ],
+    "alt": "A bee on a fingertip becomes a vision test; a family visits an alien ruler.",
+    "width": 687,
+    "height": 916,
+    "dateLabel": "by 2008"
+  },
+  {
+    "id": "pbf-caring-for-your-turtle",
+    "title": "Caring for Your Turtle",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": null,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Caring for Your Turtle",
+        "https://pbfcomics.com/comics/caring-for-your-turtle-2/"
+      ]
+    ],
+    "alt": "A person reads a turtle care book, then a romantic distraction leaves the turtle neglected.",
+    "width": 782,
+    "height": 1033,
+    "dateLabel": "by 2005",
+    "keywords": "Taking Care of Your Turtle"
+  },
+  {
+    "id": "pbf-youll-be-ok",
+    "title": "You’ll Be OK",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": 2018,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "You’ll Be OK",
+        "https://pbfcomics.com/comics/youll-be-ok/"
+      ],
+      [
+        "Buy signed print from author’s website",
+        "https://pbfcomicshop.com/products/youll-be-ok-signed-print"
+      ]
+    ],
+    "alt": "One stick figure reassures another who is having a breakdown.",
+    "width": 476,
+    "height": 918,
+    "published": "2018-06-18"
+  },
+  {
+    "id": "pbf-solved",
+    "title": "Solved",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": 2020,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Solved",
+        "https://pbfcomics.com/comics/solved/"
+      ]
+    ],
+    "alt": "A little figure carries a pencil through a gift-shaped maze that becomes a heart.",
+    "width": 650,
+    "height": 1442
+  },
+  {
+    "id": "pbf-deeply-held-beliefs",
+    "title": "Deeply-Held Beliefs",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": 2020,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Deeply-Held Beliefs",
+        "https://pbfcomics.com/comics/deeply-held-beliefs/"
+      ],
+      [
+        "Know Your Meme",
+        "https://knowyourmeme.com/photos/1904988-perry-bible-fellowship"
+      ]
+    ],
+    "alt": "An argument between people with colored pie-chart heads changes the opinion of a bystander.",
+    "width": 700,
+    "height": 1162,
+    "published": "2020-09-29",
+    "keywords": "Deeply Held Beliefs"
+  },
+  {
+    "id": "pbf-scrambled-rubiks-dude",
+    "title": "Scrambled (Rubik’s Dude)",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": null,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Scrambled (Rubik’s Dude)",
+        "https://pbfcomics.com/comics/scrambled-rubiks-dude/"
+      ]
+    ],
+    "alt": "People with Rubik’s cube heads react to a disordered cube-headed person holding a drink.",
+    "width": 900,
+    "height": 753,
+    "dateLabel": "by 2006",
+    "keywords": "Rubix Dude"
+  },
+  {
+    "id": "pbf-wishing-well",
+    "title": "Wishing Well",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": null,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Wishing Well",
+        "https://pbfcomics.com/comics/wishing-well/"
+      ],
+      [
+        "Buy signed print from author’s website",
+        "https://pbfcomicshop.com/products/wishing-well-print"
+      ]
+    ],
+    "alt": "A couple uses a wishing well for love, then extravagant wishes change the scene.",
+    "width": 850,
+    "height": 1017,
+    "dateLabel": "by 2008"
+  },
+  {
+    "id": "pbf-carolyn",
+    "title": "Carolyn",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": 2011,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Carolyn",
+        "https://pbfcomics.com/comics/carolyn-vert/"
+      ],
+      [
+        "Buy signed print from author’s website",
+        "https://pbfcomicshop.com/products/carolyn-print"
+      ]
+    ],
+    "alt": "A pencil-drawn classroom scene ends with a crayon labelled the color of her hair.",
+    "width": 850,
+    "height": 1063
+  },
+  {
+    "id": "pbf-party-time-flies",
+    "title": "Party Time Flies",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": 2021,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Party Time Flies",
+        "https://pbfcomics.com/comics/party-time/"
+      ]
+    ],
+    "alt": "Fruit flies debate plunging into a glass of wine, as a clock marks their short lives.",
+    "width": 1080,
+    "height": 1351,
+    "keywords": "Party Flies"
+  },
+  {
+    "id": "pbf-food-fight",
+    "title": "Food Fight",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": null,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Food Fight",
+        "https://pbfcomics.com/comics/food-fight/"
+      ],
+      [
+        "Buy signed print from author’s website",
+        "https://pbfcomicshop.com/products/food-fight-signed-print"
+      ],
+      [
+        "2007 reference",
+        "https://boards.straightdope.com/t/food-fight-really-sick-web-comic/387683"
+      ]
+    ],
+    "alt": "A man shouting food fight is struck while volunteering at a relief effort.",
+    "width": 700,
+    "height": 845,
+    "dateLabel": "by 2007"
+  },
+  {
+    "id": "pbf-mrs-hammer",
+    "title": "Mrs. Hammer",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": null,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Mrs. Hammer",
+        "https://pbfcomics.com/comics/mrs-hammer/"
+      ]
+    ],
+    "alt": "Two hammer-headed characters discover a surprising item in a wooden bed.",
+    "width": 850,
+    "height": 993,
+    "dateLabel": "by 2008",
+    "keywords": "Mrs Hammer"
+  },
+  {
+    "id": "pbf-gopher-girlfriend",
+    "title": "Gopher Girlfriend",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": null,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Gopher Girlfriend",
+        "https://pbfcomics.com/comics/gopher-girlfriend/"
+      ]
+    ],
+    "alt": "A gopher discusses a friend’s break-up, unaware of the pair underground.",
+    "width": 800,
+    "height": 952,
+    "dateLabel": "by 2004"
+  },
+  {
+    "id": "pbf-barb-and-rudy",
+    "title": "Barb and Rudy",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": null,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Barb and Rudy",
+        "https://pbfcomics.com/comics/barb_and_rudy/"
+      ]
+    ],
+    "alt": "An anthropomorphic tree recognizes a plank of wood while a human chops another tree.",
+    "width": 700,
+    "height": 1182,
+    "dateLabel": "by 2004"
+  },
+  {
+    "id": "pbf-lord-gloom",
+    "title": "Lord Gloom",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": null,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Lord Gloom",
+        "https://pbfcomics.com/comics/lord-gloom/"
+      ],
+      [
+        "Buy signed print from author’s website",
+        "https://pbfcomicshop.com/products/lord-gloom-signed-print"
+      ],
+      [
+        "2005 reference",
+        "https://terrette.blogspot.com/2005/06/comic-genius-among-us.html"
+      ]
+    ],
+    "alt": "A sorrowful king receives an unexpected visitor with a smiling belly.",
+    "width": 800,
+    "height": 986,
+    "dateLabel": "by 2005"
+  },
+  {
+    "id": "pbf-puppy-wish",
+    "title": "Puppy Wish",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": null,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Puppy Wish",
+        "https://pbfcomics.com/comics/puppy-wish/"
+      ],
+      [
+        "Buy signed print from author’s website",
+        "https://pbfcomicshop.com/products/puppy-wish-signed-print"
+      ]
+    ],
+    "alt": "A person wishes for a puppy and discovers a very literal price for the wish.",
+    "width": 700,
+    "height": 905,
+    "dateLabel": "by 2004"
+  },
+  {
+    "id": "pbf-goodbye-stanley",
+    "title": "Goodbye Stanley",
+    "creator": "The Perry Bible Fellowship (Nicholas Gurewitch)",
+    "year": null,
+    "paper": null,
+    "size": null,
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2022-02-18",
+    "links": [
+      [
+        "Creator website",
+        "https://pbfcomics.com/"
+      ],
+      [
+        "Goodbye Stanley",
+        "https://pbfcomics.com/comics/goodbye-stanley-2/"
+      ]
+    ],
+    "alt": "A person promises fidelity at a station as the train goes away.",
+    "width": 800,
+    "height": 1119,
+    "dateLabel": "by 2006"
   }
 ]
