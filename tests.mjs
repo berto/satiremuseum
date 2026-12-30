@@ -162,3 +162,33 @@ test('reference links reuse the footer arrow and sort or filter no longer has an
   assert.ok(!js.includes('↗'));
   assert.ok(!js.includes('has-filter')&&!css.includes('has-filter'));
 });
+
+test('catalogue captions keep date uncertainty, add ten pixels of row gap and use the exact subtitle',()=>{
+  const html=readFileSync('public/index.html','utf8');
+  const js=readFileSync('public/museum.js','utf8');
+  const css=readFileSync('public/museum.css','utf8');
+  assert.match(html,/A micro-museum of Memes and Comics<br>located in Porto, Portugal\./);
+  assert.ok(js.includes("'• '+(year||'year unknown')"));
+  assert.ok(js.includes('original publication year unconfirmed'));
+  assert.ok(css.includes('clamp(60px,calc(5.7vw + 10px),104px)'));
+  assert.ok(css.includes('#gallery{row-gap:54px}'));
+  const works=JSON.parse(readFileSync('public/collection.json'));
+  assert.equal(works.find(w=>w.title==='See Ya').dateLabel,'by 2025');
+  assert.equal(works.find(w=>w.title==='See Ya').year,null);
+});
+test('store labels are specific and archived links point to verified exact captures',()=>{
+  const works=JSON.parse(readFileSync('public/collection.json'));
+  assert.ok(!works.some(w=>w.links.some(([label])=>label==='Print details'||label==='Signed print')));
+  for(const [title,timestamp] of [['See Ya','20260918065619'],['Resume','20260710205108'],['Some Bullshit','20260222092009']]){
+    const w=works.find(w=>w.title===title);
+    assert.ok(w.links.some(([label,url])=>label.includes('See store archive')&&url.includes('/web/'+timestamp+'/https://')));
+  }
+  assert.ok(works.find(w=>w.title==='Thought Leader').links.some(([label,url])=>label.includes('no longer listed')&&url==='https://banvault.bigcartel.com/'));
+  assert.ok(works.find(w=>w.title==='Yes, the Planet Got Destroyed').links.some(([label,url])=>label.includes('Buy signed print')&&url.includes('etsy.com/listing/510225080')));
+});
+test('only the right pupil lands at ninety percent then rebounds for the final ten percent',()=>{
+  const css=readFileSync('public/museum.css','utf8');
+  assert.ok(css.includes('77.5%{opacity:1;transform:translate(calc(var(--start-x)*.1 + var(--end-x)*.9),113px) scale(1.24,.76)}'));
+  assert.ok(css.includes('80%{opacity:1;transform:translate(calc(var(--start-x)*.1 + var(--end-x)*.9),113px) scale(1)}'));
+  assert.ok(css.includes('.intro[data-expression=blast] .survivor-right{animation-name:ink-survivor-bounce}'));
+});

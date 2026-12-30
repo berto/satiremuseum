@@ -187,10 +187,24 @@ document.addEventListener('scroll',ev=>{
 viewer.addEventListener('close',()=>closeRefs());
 
 const displayLabel=w=>w.onDisplay===false?'Not on display':'';
+// The catalogue keeps source-specific uncertainty; the compact label displays
+// just the year, with a descriptive tooltip and screen-reader equivalent.
+function publicationLabel(w){
+  const uncertain=typeof w.dateLabel==='string'&&w.dateLabel.match(/\d{4}/);
+  const year=w.year||uncertain?.[0];
+  const label=el('span','date');
+  const visible=el('span','','• '+(year||'year unknown'));
+  visible.setAttribute('aria-hidden','true');
+  const meaning=w.year?(w.published?'Published '+w.published:'Published '+w.year):
+    uncertain?(w.dateLabel.startsWith('by ')?'Known to exist by '+year+'; original publication year unconfirmed.':'Approximate publication year '+year+'.'):'Publication year unknown.';
+  label.title=meaning;
+  label.append(visible,el('span','sr',meaning));
+  return label;
+}
 function caption(node,w,detail=false){
   const row=el('div','caption'), title=el('strong','',w.title);
   if(detail)title.id='detailTitle';
-  row.append(title,el('span','date','('+(w.year||w.dateLabel||'year unknown')+')'));
+  row.append(title,publicationLabel(w));
   const by=el('div','by',w.creator);
   const fields=info(w).split(' · '), last=fields.pop();
   // Keep the count centred on the last piece of metadata, even on a wrapped line.
@@ -312,7 +326,11 @@ function loadFilters(){
     if(['Signed','Numbered'].includes(name))values=['Yes','No','Unknown'];
     else values.sort((a,b)=>a==='Unknown'?1:b==='Unknown'?-1:a.localeCompare(b,'en',{numeric:true}));
     select.add(new Option('All',''));
-    for(const s of values)select.add(new Option(s,s));
+    for(const s of values){
+      const label=name==='Year created'&&/^by \d{4}$/.test(s)?s.slice(3)+' (latest known)':
+        name==='Year created'&&/^c\. \d{4}$/.test(s)?s.slice(3)+' (approximate)':s;
+      select.add(new Option(label,s));
+    }
     select.onchange=()=>{select.classList.toggle('active',!!select.value);render()};
     label.append(select);
     filters.append(label);
