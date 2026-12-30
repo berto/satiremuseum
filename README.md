@@ -4,11 +4,11 @@ A micro-museum of Memes and Comic strips in Porto, Portugal.
 
 [Visit the museum](https://gaggenheim.com/)
 
-The public catalogue uses web copies of individual works. Copyright in each work remains with its respective owner. Keep receipts, correspondence, contact addresses and private acquisition records out of this repository.
+The public catalogue uses web copies of individual works. Copyright belongs to the original art creators. The xkcd comics are attributed to Randall Munroe (CC BY-NC 2.5); each entry links to the original comic and licence. Keep receipts, correspondence, contact addresses and private acquisition records out of this repository.
 
 ## Editing the gallery
 
-`public/collection.json` sets the display order. Each record points to `public/art/<id>.webp`. The two-panel and six-panel editions of This Is Fine have separate entries. For artists with a public alias, put the artistic name first and the credited personal name in parentheses. Each work’s reference button counts its links automatically. Keep unverified values null. A qualified date such as “by 2024” is a latest known bound, not an asserted publication year. The recorded date of purchase is used for acquisition. Print specifications can come from the corresponding artist edition. A numbered edition does not establish a particular copy number.
+`public/collection.json` contains the catalogue. The default gallery order is by artistic author, then title. The combined Sort and filters panel also offers title, author then publication date, and acquisition newest/oldest. Each record points to `public/art/<id>.webp`. The two-panel and six-panel editions of This Is Fine have separate entries. For artists with a public alias, put the artistic name first and the credited personal name in parentheses. Each work’s reference button counts its links automatically. Keep unverified values null. A qualified date such as “by 2024” is a latest known bound, not an asserted publication year. The recorded date of purchase is used for acquisition, stored as ISO YYYY-MM-DD when confirmed; only the year is displayed. The `published` field records an exact original publication date where verified; otherwise the year is used for sorting. Unknown dates sort last and no dates are invented. Print specifications can come from the corresponding artist edition. A numbered edition does not establish a particular copy number.
 
 Set `onDisplay` to `false` on a print to show “Not on display” beside its details in the gallery and artwork viewer. Leave the field absent for an unconfirmed status. The online image remains visible.
 

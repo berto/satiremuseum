@@ -6,13 +6,13 @@
 <title>Gaggenheim - Memes Museum</title>
 <meta name="description" content="A micro-museum of Memes and Comic strips in Porto, Portugal. Explore the collection of signed prints.">
 <link rel="canonical" href="https://gaggenheim.com/">
-<link rel="icon" href="/icon.svg?v=cf2a5a0" type="image/svg+xml">
-<link rel="stylesheet" href="/museum.css?v=cf2a5a0">
-<link rel="preload" href="/art/this-is-fine-first-two-panels.webp" as="image">
-<link rel="preload" href="/art/no-take-only-throw.webp" as="image">
-<script src="/museum.js?v=cf2a5a0" type="module"></script>
+<link rel="icon" href="/icon.svg?v=20261230xkcd" type="image/svg+xml">
+<link rel="stylesheet" href="/museum.css?v=20261230xkcd">
+<link rel="preload" href="/art/goldilocks-and-the-three-bears-descriptive-title.webp" as="image">
+<link rel="preload" href="/art/thought-leader.webp" as="image">
+<script src="/museum.js?v=20261230xkcd" type="module"></script>
 </head>
-<body>
+<body class="intro">
 <header>
  <h1 aria-label="Gaggenheim"><svg id="brand" viewBox="0 -22 1250 254" aria-hidden="true" fill="currentColor">
 <defs>
@@ -22,8 +22,8 @@
 </defs>
 <path d="M159 68H122C118 53 105 44 86 44C58 44 43 65 43 94C43 125 59 144 87 144C108 144 122 133 125 115H87V87H160V171H134L131 153C121 166 104 175 81 175C36 175 7 141 7 95C7 46 39 13 86 13C125 13 152 33 159 68Z"/>
 <g transform="translate(168)"><path fill-rule="evenodd" d="M7 94C9 68 29 55 61 55C93 55 111 68 111 96V148Q111 163 115 171H82L80 159C73 169 59 174 43 174C19 174 3 161 3 140C3 119 17 107 48 103L78 99V94C78 84 71 79 59 79C47 79 40 84 39 94ZM78 119L56 122C41 124 35 129 35 137C35 145 41 150 52 150C67 150 78 141 78 128Z"/></g>
-<g transform="translate(288)"><use href="#g"/><circle class="pupil" cx="59" cy="113" r="13"/></g>
-<g transform="translate(412)"><use href="#g"/><circle class="pupil" cx="59" cy="113" r="13"/></g>
+<g class="eye eye-left" transform="translate(288)"><use href="#g"/><circle class="pupil" cx="59" cy="113" r="13"/><path class="wink" d="M46 111Q59 127 72 111"/><path class="laugh" d="M45 119Q59 98 73 119"/><path class="brow" d="M45 103L73 115"/></g>
+<g class="eye eye-right" transform="translate(412)"><use href="#g"/><circle class="pupil" cx="59" cy="113" r="13"/><path class="wink" d="M46 111Q59 127 72 111"/><path class="laugh" d="M45 119Q59 98 73 119"/><path class="brow" d="M45 115L73 103"/></g>
 <g transform="translate(535)"><use href="#e"/></g>
 <g transform="translate(656)"><use href="#n"/></g>
 <g transform="translate(776)"><use href="#n"/><path d="M3 16H36V110H3Z"/></g>
@@ -35,16 +35,16 @@
  <p>A micro-museum of Memes and Comic strips in Porto, Portugal.</p>
 </header>
 <main>
- <section id="controls" aria-label="Search and filters">
+ <section id="controls" aria-label="Search, sort and filters">
   <div class="bar">
    <div id="results" hidden><span class="sr" role="status"></span><button>Clear all</button></div>
    <div class="tools">
     <button id="find" aria-label="Search" aria-controls="search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.3 5.3"/></svg></button>
-    <button id="options" aria-label="Filters" aria-controls="filters" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h3m5 0h12M2 17h12m5 0h3"/><circle cx="7.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></svg></button>
+    <button id="options" aria-label="Sort and filters" title="Sort and filters" aria-controls="filters" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h10M3 10h8M3 15h6M18 3v18m-3-15 3-3 3 3m-6 12 3 3 3-3"/></svg></button>
    </div>
   </div>
   <div id="search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.3 5.3"/></svg><input type="search" id="query" placeholder="Search the collection" aria-label="Search the collection" autocomplete="off" spellcheck="false"><button aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
-  <div id="filters" hidden></div>
+  <div id="filters" hidden><label class="sort-owner">Sort by<select id="sort"><option value="title">Title (A–Z)</option><option value="author-title" selected>Author (A–Z), then title (A–Z)</option><option value="author-date">Author, then publication date</option><option value="collection-recent">Collection (recent first)</option><option value="collection-oldest">Collection (oldest first)</option></select></label></div>
  </section>
  <div id="gallery" aria-label="Collection of prints"><noscript>Please enable JavaScript to view the collection.</noscript></div>
  <div id="empty" hidden><h2>No matching prints</h2><p>Try a different word or clear your filters.</p></div>

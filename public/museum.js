@@ -6,17 +6,38 @@ const el = (tag, cls, text) => {
   return node;
 };
 
-// A single, small glance on entry. Only the pupils respond to the pointer.
+// Expressive five-second entry; afterwards only the pupils respond to the pointer.
 const brand=$('#brand');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let gazeFrame;
+let gazeFrame, introTimers=[];
+const introContent=document.querySelectorAll('header p, main, footer');
+function finishIntro(){
+  introTimers.forEach(clearTimeout);
+  introTimers=[];
+  document.body.classList.remove('intro','intro-playing');
+  delete document.body.dataset.expression;
+  introContent.forEach(node=>node.inert=false);
+}
+function startIntro(){
+  if(reduced.matches){finishIntro();return}
+  document.body.classList.add('intro-playing');
+  introContent.forEach(node=>node.inert=true);
+  const expressions=[[0,'neutral'],[550,'glance'],[1150,'wink'],[1875,'laugh'],[2650,'mad'],[3450,'enraged'],[4450,'neutral']];
+  for(const [delay,expression] of expressions){
+    if(delay===0)document.body.dataset.expression=expression;
+    else introTimers.push(setTimeout(()=>document.body.dataset.expression=expression,delay));
+  }
+  introTimers.push(setTimeout(finishIntro,6200));
+}
+startIntro();
+reduced.addEventListener('change',()=>{if(reduced.matches)finishIntro()});
 function settle(){
   cancelAnimationFrame(gazeFrame);
   brand.style.removeProperty('--look-x');
   brand.style.removeProperty('--look-y');
 }
 brand.addEventListener('pointermove',ev=>{
-  if(reduced.matches||ev.pointerType!=='mouse')return;
+  if(reduced.matches||document.body.classList.contains('intro')||ev.pointerType!=='mouse')return;
   cancelAnimationFrame(gazeFrame);
   gazeFrame=requestAnimationFrame(()=>{
     const r=brand.getBoundingClientRect();
@@ -32,9 +53,37 @@ reduced.addEventListener('change',settle);
 
 const tools=$('#controls'), search=$('#search'), filters=$('#filters'), query=$('#query'), options=$('#options');
 const viewer=$('#viewer'), contact=$('#contact'), grid=$('#gallery'), result=$('#results');
-const dateFmt=new Intl.DateTimeFormat('en-GB',{month:'short',year:'numeric',day:'numeric',timeZone:'UTC'});
+const sort=$('#sort');
+const collator=new Intl.Collator('en',{sensitivity:'base',numeric:true});
 const normal=str=>str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const yesNo=v=>v==null?'Unknown':v?'Yes':'No';
+const titleCompare=(a,b)=>collator.compare(a.title,b.title);
+const authorCompare=(a,b)=>collator.compare(a.creator,b.creator);
+const authorTitle=(a,b)=>authorCompare(a,b)||titleCompare(a,b)||a.id.localeCompare(b.id);
+// Keep missing dates last; year-only values do not receive an invented day.
+function dateParts(value,year){
+  const raw=typeof value==='string'?value:'';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(raw))return {year:Number(raw.slice(0,4)),exact:raw};
+  if(/^\d{4}$/.test(raw))return {year:Number(raw),exact:null};
+  return Number.isInteger(year)?{year,exact:null}:null;
+}
+function compareDate(a,b,descending=false){
+  if(!a||!b)return a? -1 : b?1:0;
+  const direction=descending?-1:1;
+  if(a.year!==b.year)return direction*(a.year-b.year);
+  if(a.exact&&b.exact)return direction*a.exact.localeCompare(b.exact);
+  if(a.exact!==b.exact)return a.exact?-1:1;
+  return 0;
+}
+function compareWorks(a,b){
+  switch(sort.value){
+    case 'title': return titleCompare(a,b)||authorTitle(a,b);
+    case 'author-date': return authorCompare(a,b)||compareDate(dateParts(a.published,a.year),dateParts(b.published,b.year))||authorTitle(a,b);
+    case 'collection-recent': return compareDate(dateParts(a.acquired),dateParts(b.acquired),true)||authorTitle(a,b);
+    case 'collection-oldest': return compareDate(dateParts(a.acquired),dateParts(b.acquired))||authorTitle(a,b);
+    default: return authorTitle(a,b);
+  }
+}
 const fields=[
   ['Author',w=>w.creator],['Name',w=>w.title],
   ['Year created',w=>String(w.year||w.dateLabel||'Unknown')],
@@ -47,7 +96,7 @@ function info(w){
   return [w.paper||'Undocumented medium',w.size,
     w.signed==null?null:w.signed?'Signed':'Unsigned',
     w.numbered==null?w.edition:w.numbered?(w.edition?'Numbered, '+w.edition.toLowerCase():'Numbered'):'Unnumbered',
-    w.acquired?'Acquired\u00a0'+dateFmt.format(new Date(w.acquired)).replaceAll(' ','\u00a0'):null].filter(Boolean).join(' · ');
+    w.acquired?'Acquired\u00a0'+w.acquired.slice(0,4):null].filter(Boolean).join(' · ');
 }
 // One disclosure per print. Pointer previews can be pinned with a click.
 let openRefs=null, closeTimer;
@@ -159,28 +208,30 @@ function mount(w,i){
   image.width=w.width;
   image.height=w.height;
   image.alt=w.alt;
-  if(i>=4)image.loading='lazy';
-  if(i<2)image.fetchPriority='high';
+  image.loading='lazy';
   image.src='/art/'+w.id+'.webp';
   button.append(image);
   button.onclick=()=>openWork(visible.indexOf(w));
   caption(cap,w);
   figure.append(button,cap);
   w.node=figure;
-  w.search=normal([w.title,w.creator,w.year,w.dateLabel,w.acquired,w.alt,w.keywords,info(w),displayLabel(w),...w.links.map(l=>l[0])].join(' '));
+  w.search=normal([w.title,w.creator,w.year,w.dateLabel,w.published,w.acquired,w.alt,w.keywords,info(w),displayLabel(w),...w.links.map(l=>l[0])].join(' '));
 }
 function render(){
   closeRefs();
   const words=normal(query.value).split(' ').filter(Boolean);
   const active=selects.filter(s=>s.value);
-  visible=all.filter(w=>words.every(word=>w.search.includes(word))&&selects.every((s,i)=>!s.value||s.value===fields[i][1](w)));
+  visible=all.filter(w=>words.every(word=>w.search.includes(word))&&selects.every((s,i)=>!s.value||s.value===fields[i][1](w))).sort(compareWorks);
   const filtering=!!(active.length||words.length);
   result.hidden=!filtering;
   $('#results span').textContent=visible.length+(visible.length===1?' match':' matches');
-  options.classList.toggle('has-filter',active.length>0);
+  options.classList.toggle('has-filter',active.length>0||sort.value!=='author-title');
   $('#empty').hidden=visible.length>0;
   let odd=false;
   visible.forEach((w,i)=>{
+    const image=w.node.querySelector('img');
+    image.loading=i<4?'eager':'lazy';
+    image.fetchPriority=i<2?'high':'auto';
     const isWide=w.wide||w.width/w.height>1.8;
     const pair=isWide&&!w.wide&&!odd&&visible[i+1]?.width/visible[i+1]?.height>1.8;
     if(pair){
@@ -207,6 +258,7 @@ $('#find').onclick=()=>{
 $('#search button').onclick=()=>{$('#find').click();$('#find').focus()};
 options.onclick=()=>toggle(options,filters);
 query.oninput=render;
+sort.onchange=()=>{sort.classList.toggle('active',sort.value!=='author-title');render()};
 $('#results button').onclick=()=>{query.value='';selects.forEach(s=>{s.value='';s.classList.remove('active')});render()};
 document.addEventListener('keydown',e=>{
   if(openRefs&&e.key==='Escape'){
@@ -214,7 +266,7 @@ document.addEventListener('keydown',e=>{
     closeRefs(true);
     return;
   }
-  if(contact.open)return;
+  if(document.body.classList.contains('intro')||contact.open)return;
   if(viewer.open){
     if(e.key==='ArrowRight')openWork(current+1);
     if(e.key==='ArrowLeft')openWork(current-1);

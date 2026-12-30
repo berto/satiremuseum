@@ -85,3 +85,38 @@ test('a print can be kept online when it is off display in Porto',()=>{
     assert.ok(readFileSync('public/art/'+print.id+'.webp').length);
   }
 });
+
+test('xkcd signed prints retain verified issue dates and one record per work',()=>{
+  const works=JSON.parse(readFileSync('public/collection.json'));
+  const xkcd=works.filter(w=>w.creator==='xkcd (Randall Munroe)');
+  assert.equal(xkcd.length,6);
+  assert.deepEqual(Object.fromEntries(xkcd.map(w=>[w.id,w.published])),{
+    'xkcd-sudo-make-me-a-sandwich':'2006-08-28',
+    'xkcd-wikipedian-protester':'2007-07-04',
+    'xkcd-compiling':'2007-08-15',
+    'xkcd-duty-calls':'2008-02-20',
+    'xkcd-centrifugal-force':'2006-07-03',
+    'xkcd-jealousy':'2008-05-07'
+  });
+  for(const w of xkcd){
+    assert.equal(w.acquired,'2020-12-11');
+    assert.equal(w.year,Number(w.published.slice(0,4)));
+    assert.equal(w.signed,true);
+    assert.equal(w.paper,null);
+    assert.equal(w.numbered,null);
+    assert.ok(w.links.some(([,url])=>url==='https://creativecommons.org/licenses/by-nc/2.5/'));
+  }
+});
+test('sort panel exposes five choices and defaults to author then title',()=>{
+  const html=readFileSync('public/index.html','utf8');
+  const select=html.match(/<select id="sort">([\s\S]*?)<\/select>/)[1];
+  assert.deepEqual([...select.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]),
+    ['title','author-title','author-date','collection-recent','collection-oldest']);
+  assert.match(select,/<option value="author-title" selected>/);
+  assert.match(html,/aria-label="Sort and filters"/);
+});
+test('preloaded artwork exists',()=>{
+  const html=readFileSync('public/index.html','utf8');
+  for(const [,asset] of html.matchAll(/rel="preload" href="(\/art\/[^"]+)"/g))
+    assert.ok(readFileSync('public'+asset).length,asset);
+});

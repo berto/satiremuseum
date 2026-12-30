@@ -1045,5 +1045,215 @@
     "alt": "A couple disagree about how funny a comic is.",
     "width": 768,
     "height": 890
+  },
+  {
+    "id": "xkcd-sudo-make-me-a-sandwich",
+    "title": "Sandwich (Sudo Make Me a Sandwich)",
+    "creator": "xkcd (Randall Munroe)",
+    "year": 2006,
+    "published": "2006-08-28",
+    "paper": null,
+    "size": "8 × 9.25 in",
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2020-12-11",
+    "links": [
+      [
+        "Creator website",
+        "https://xkcd.com/"
+      ],
+      [
+        "Original xkcd #149 — Sandwich",
+        "https://xkcd.com/149/"
+      ],
+      [
+        "Publication date (xkcd archive)",
+        "https://xkcd.com/149/info.0.json"
+      ],
+      [
+        "CC BY-NC 2.5 licence",
+        "https://creativecommons.org/licenses/by-nc/2.5/"
+      ]
+    ],
+    "alt": "Two stick figures argue about making a sandwich.",
+    "width": 360,
+    "height": 299,
+    "keywords": "Sudo Make Me a Sandwich"
+  },
+  {
+    "id": "xkcd-wikipedian-protester",
+    "title": "Wikipedian Protester",
+    "creator": "xkcd (Randall Munroe)",
+    "year": 2007,
+    "published": "2007-07-04",
+    "paper": null,
+    "size": "8 × 5 in",
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2020-12-11",
+    "links": [
+      [
+        "Creator website",
+        "https://xkcd.com/"
+      ],
+      [
+        "Original xkcd #285 — Wikipedian Protester",
+        "https://xkcd.com/285/"
+      ],
+      [
+        "Publication date (xkcd archive)",
+        "https://xkcd.com/285/info.0.json"
+      ],
+      [
+        "CC BY-NC 2.5 licence",
+        "https://creativecommons.org/licenses/by-nc/2.5/"
+      ]
+    ],
+    "alt": "A protester holds a citation needed sign at a political rally.",
+    "width": 500,
+    "height": 271,
+    "keywords": "Citation needed"
+  },
+  {
+    "id": "xkcd-compiling",
+    "title": "Compiling",
+    "creator": "xkcd (Randall Munroe)",
+    "year": 2007,
+    "published": "2007-08-15",
+    "paper": null,
+    "size": "8 × 7.2 in",
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2020-12-11",
+    "links": [
+      [
+        "Creator website",
+        "https://xkcd.com/"
+      ],
+      [
+        "Original xkcd #303 — Compiling",
+        "https://xkcd.com/303/"
+      ],
+      [
+        "Publication date (xkcd archive)",
+        "https://xkcd.com/303/info.0.json"
+      ],
+      [
+        "CC BY-NC 2.5 licence",
+        "https://creativecommons.org/licenses/by-nc/2.5/"
+      ]
+    ],
+    "alt": "Two programmers sword-fight on rolling office chairs while code compiles.",
+    "width": 413,
+    "height": 360,
+    "keywords": ""
+  },
+  {
+    "id": "xkcd-duty-calls",
+    "title": "Duty Calls",
+    "creator": "xkcd (Randall Munroe)",
+    "year": 2008,
+    "published": "2008-02-20",
+    "paper": null,
+    "size": "8 × 8.59 in",
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2020-12-11",
+    "links": [
+      [
+        "Creator website",
+        "https://xkcd.com/"
+      ],
+      [
+        "Original xkcd #386 — Duty Calls",
+        "https://xkcd.com/386/"
+      ],
+      [
+        "Publication date (xkcd archive)",
+        "https://xkcd.com/386/info.0.json"
+      ],
+      [
+        "CC BY-NC 2.5 licence",
+        "https://creativecommons.org/licenses/by-nc/2.5/"
+      ]
+    ],
+    "alt": "A late-night computer user cannot go to bed because someone is wrong on the internet.",
+    "width": 300,
+    "height": 330,
+    "keywords": "Someone is wrong on the internet"
+  },
+  {
+    "id": "xkcd-centrifugal-force",
+    "title": "Centrifugal Force",
+    "creator": "xkcd (Randall Munroe)",
+    "year": 2006,
+    "published": "2006-07-03",
+    "paper": null,
+    "size": "7.25 × 10 in",
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2020-12-11",
+    "links": [
+      [
+        "Creator website",
+        "https://xkcd.com/"
+      ],
+      [
+        "Original xkcd #123 — Centrifugal Force",
+        "https://xkcd.com/123/"
+      ],
+      [
+        "Publication date (xkcd archive)",
+        "https://xkcd.com/123/info.0.json"
+      ],
+      [
+        "CC BY-NC 2.5 licence",
+        "https://creativecommons.org/licenses/by-nc/2.5/"
+      ]
+    ],
+    "alt": "A villain and James Bond debate centrifugal and centripetal force.",
+    "width": 400,
+    "height": 595,
+    "keywords": ""
+  },
+  {
+    "id": "xkcd-jealousy",
+    "title": "Jealousy",
+    "creator": "xkcd (Randall Munroe)",
+    "year": 2008,
+    "published": "2008-05-07",
+    "paper": null,
+    "size": "8 × 8.53 in",
+    "signed": true,
+    "numbered": null,
+    "edition": null,
+    "acquired": "2020-12-11",
+    "links": [
+      [
+        "Creator website",
+        "https://xkcd.com/"
+      ],
+      [
+        "Original xkcd #420 — Jealousy",
+        "https://xkcd.com/420/"
+      ],
+      [
+        "Publication date (xkcd archive)",
+        "https://xkcd.com/420/info.0.json"
+      ],
+      [
+        "CC BY-NC 2.5 licence",
+        "https://creativecommons.org/licenses/by-nc/2.5/"
+      ]
+    ],
+    "alt": "A dark wedding-toast comic about the memory of falling in love.",
+    "width": 577,
+    "height": 628,
+    "keywords": ""
   }
 ]
