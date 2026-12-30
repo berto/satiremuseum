@@ -6,7 +6,7 @@ const el = (tag, cls, text) => {
   return node;
 };
 
-// Expressive five-second entry; afterwards only the pupils respond to the pointer.
+// Seven-second hand-drawn entry; afterwards only the pupils respond to the pointer.
 const brand=$('#brand');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let gazeFrame, introTimers=[];
@@ -22,12 +22,12 @@ function startIntro(){
   if(reduced.matches){finishIntro();return}
   document.body.classList.add('intro-playing');
   introContent.forEach(node=>node.inert=true);
-  const expressions=[[0,'neutral'],[550,'glance'],[1150,'wink'],[1875,'laugh'],[2650,'mad'],[3450,'enraged'],[4450,'neutral']];
+  const expressions=[[0,'draw'],[1050,'glance'],[1520,'wink'],[2100,'laugh'],[2750,'mad'],[3380,'enraged'],[4660,'blast'],[5140,'dots'],[5480,'word']];
   for(const [delay,expression] of expressions){
     if(delay===0)document.body.dataset.expression=expression;
     else introTimers.push(setTimeout(()=>document.body.dataset.expression=expression,delay));
   }
-  introTimers.push(setTimeout(finishIntro,6200));
+  introTimers.push(setTimeout(finishIntro,7000));
 }
 startIntro();
 reduced.addEventListener('change',()=>{if(reduced.matches)finishIntro()});
@@ -207,9 +207,10 @@ function mount(w,i){
   const image=el('img');
   image.width=w.width;
   image.height=w.height;
+  if(w.id.startsWith('xkcd-'))figure.style.setProperty('--art-width',w.width+'px');
   image.alt=w.alt;
   image.loading='lazy';
-  image.src='/art/'+w.id+'.webp';
+  image.src='/art/'+w.id+'.webp'+(w.id==='xkcd-duty-calls'?'?v=20261230fire':'');
   button.append(image);
   button.onclick=()=>openWork(visible.indexOf(w));
   caption(cap,w);
@@ -243,6 +244,7 @@ function render(){
       w.node.className=isWide&&visible[i-1]?.node.className==='horizontal'?'horizontal':'';
       odd=!odd;
     }
+    w.node.classList.toggle('xkcd-art',w.id.startsWith('xkcd-'));
   });
   grid.replaceChildren(...visible.map(w=>w.node));
 }

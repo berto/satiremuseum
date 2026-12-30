@@ -120,3 +120,22 @@ test('preloaded artwork exists',()=>{
   for(const [,asset] of html.matchAll(/rel="preload" href="(\/art\/[^"]+)"/g))
     assert.ok(readFileSync('public'+asset).length,asset);
 });
+
+test('intro isolates the sketched eyes, then completes with the wordmark and reduced-motion escape',()=>{
+  const html=readFileSync('public/index.html','utf8');
+  const js=readFileSync('public/museum.js','utf8');
+  const css=readFileSync('public/museum.css','utf8');
+  assert.match(html,/id="intro-scene"/);
+  assert.match(html,/id="wordmark"/);
+  for(const phase of ['draw','glance','wink','laugh','mad','enraged','blast','dots','word'])
+    assert.ok(js.includes("'"+phase+"'"),phase);
+  assert.match(js,/setTimeout\(finishIntro,7000\)/);
+  assert.match(css,/rise .75s 6s/);
+  assert.match(css,/prefers-reduced-motion:reduce/);
+});
+test('Duty Calls uses the native 2x scan and the xkcd gallery has a native-size cap',()=>{
+  const works=JSON.parse(readFileSync('public/collection.json'));
+  const work=works.find(w=>w.id==='xkcd-duty-calls');
+  assert.deepEqual([work.width,work.height],[601,659]);
+  assert.match(readFileSync('public/museum.css','utf8'),/\.xkcd-art \.stage img\{max-width:min\(94%,var\(--art-width\)\)/);
+});

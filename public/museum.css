@@ -17,27 +17,63 @@ h1{line-height:0;width:min(64%,830px);margin:auto}
 header p{font-size:clamp(18px,1.58vw,24px);letter-spacing:-.037em;line-height:1.22;margin:clamp(11px,1.32vw,23px) auto 0;text-wrap:balance;padding:0 20px}
 .pupil{transform:translate(var(--look-x,0px),var(--look-y,2px));transform-box:fill-box;transform-origin:center}
 .eye .wink,.eye .laugh,.eye .brow{opacity:0;fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+#intro-scene{display:none;pointer-events:none}
+.sketch{transform-origin:0 0}
+.sketch-left{transform:translate(445px,105px) scale(1.28)}
+.sketch-right{transform:translate(805px,105px) scale(1.28)}
+.expression,.burst{opacity:0}
+.pencil-ghost{stroke-width:3;opacity:.24;stroke-dasharray:10 6}
+.pencil-line{stroke-width:8;stroke-dasharray:100;stroke-dashoffset:0}
+.pupil-pencil{stroke-width:3}
 @keyframes rise{
-  from{transform:translateY(calc(50vh - var(--heading-top) - 50%));transform:translateY(calc(50dvh - var(--heading-top) - 50%))}
-  to{transform:translateY(0)}
+ from{transform:translateY(calc(50vh - var(--heading-top) - 50%));transform:translateY(calc(50dvh - var(--heading-top) - 50%))}
+ to{transform:translateY(0)}
 }
 @keyframes reveal{
-  from{visibility:hidden;opacity:0}
-  1%{visibility:visible;opacity:0}
-  to{visibility:visible;opacity:1}
+ from{visibility:hidden;opacity:0}
+ 1%{visibility:visible;opacity:0}
+ to{visibility:visible;opacity:1}
 }
+@keyframes ink{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes pupil-ink{from{stroke-dashoffset:100;fill-opacity:0}70%{fill-opacity:0}to{stroke-dashoffset:0;fill-opacity:1}}
+@keyframes blaze{0%,100%{transform:scale(.97,1.02) rotate(-3deg)}50%{transform:scale(1.04,1.13) rotate(3deg)}}
+@keyframes quake{0%,100%{transform:translate(-5px,0) rotate(-2deg)}50%{transform:translate(5px,-2px) rotate(2deg)}}
+@keyframes scatter{0%{opacity:1;transform:scale(.5)}to{opacity:0;transform:scale(1.55)}}
 @media (prefers-reduced-motion:no-preference){
  .intro-playing{overflow:hidden}
- .intro h1{animation:rise .85s 5s cubic-bezier(.58,.04,.22,1) both}
- .intro header p,.intro main,.intro footer{animation:reveal .32s 5.85s ease-out both}
- .intro .eye .pupil,.intro .eye .wink,.intro .eye .laugh,.intro .eye .brow{transition:transform .19s ease-out,opacity .12s}
- .intro[data-expression=glance] .pupil{transform:translate(6px,1px)}
- .intro[data-expression=wink] .eye-left .pupil,.intro[data-expression=laugh] .pupil{opacity:0;transform:scale(.8,.15)}
- .intro[data-expression=wink] .eye-left .wink,.intro[data-expression=laugh] .laugh{opacity:1}
- .intro[data-expression=mad] .pupil{transform:translate(2px,5px) scale(.8)}
- .intro[data-expression=mad] .brow,.intro[data-expression=enraged] .brow{opacity:1}
- .intro[data-expression=enraged] .pupil{transform:translateY(6px) scale(1.05,.75)}
- .intro[data-expression=enraged] .brow{stroke-width:9}
+ .intro h1{animation:rise .75s 6s cubic-bezier(.58,.04,.22,1) both}
+ .intro header p,.intro main,.intro footer{animation:reveal .25s 6.75s ease-out both}
+ .intro #intro-scene{display:block}
+ .intro #wordmark{opacity:0;transition:opacity .28s ease-out}
+ .intro .sketch{transition:transform .43s cubic-bezier(.2,.8,.25,1)}
+ .intro .expression{transition:opacity .09s linear}
+ .intro[data-expression=draw] .sketch-normal,.intro[data-expression=glance] .sketch-normal,.intro[data-expression=wink] .sketch-right .sketch-normal{opacity:1}
+ .intro[data-expression=draw] .pencil-line{animation:ink .85s .08s cubic-bezier(.25,.5,.5,1) both}
+ .intro[data-expression=draw] .pupil-pencil{animation:pupil-ink .38s .6s both}
+ .intro[data-expression=wink] .sketch-wink,.intro[data-expression=laugh] .sketch-laugh,.intro[data-expression=mad] .sketch-mad,.intro[data-expression=enraged] .sketch-rage{opacity:1}
+ .intro[data-expression=glance] .pupil-pencil{transform:translate(24px,-9px)}
+ .intro[data-expression=glance] .sketch{transform:translate(var(--eye-x),105px) scale(1.28) rotate(-12deg)}
+ .sketch-left{--eye-x:445px}
+ .sketch-right{--eye-x:805px}
+ .intro[data-expression=wink] .sketch-left{transform:translate(445px,105px) scale(1.2,.98)}
+ .intro[data-expression=laugh] .sketch-left{transform:translate(445px,121px) scale(1.28) rotate(-10deg)}
+ .intro[data-expression=laugh] .sketch-right{transform:translate(805px,121px) scale(1.28) rotate(10deg)}
+ .intro[data-expression=enraged] .sketch-left{transform:translate(437px,105px) scale(1.5) rotate(-7deg)}
+ .intro[data-expression=enraged] .sketch-right{transform:translate(813px,105px) scale(1.44) rotate(5deg)}
+ .intro[data-expression=enraged] .flame{transform-origin:0 20px;animation:blaze .28s alternate infinite ease-in-out}
+ .intro[data-expression=enraged] .sketch-right .flame{animation-delay:-.15s}
+ .intro[data-expression=enraged] .rage-pupil{animation:quake .16s alternate infinite ease-in-out}
+ .intro[data-expression=blast] .burst,.intro[data-expression=dots] .burst{opacity:1}
+ .intro[data-expression=blast] .burst path{animation:scatter .5s ease-out both}
+ .intro[data-expression=dots] .burst path{opacity:0}
+ .intro[data-expression=blast] .sketch-left,.intro[data-expression=dots] .sketch-left{transform:translate(347px,113px)}
+ .intro[data-expression=blast] .sketch-right,.intro[data-expression=dots] .sketch-right{transform:translate(471px,113px)}
+ .intro[data-expression=word] #wordmark{opacity:1}
+ .intro[data-expression=word] .burst{opacity:1}
+ .intro[data-expression=word] .burst path{opacity:0}
+ .intro[data-expression=word] .sketch-left{transform:translate(347px,113px)}
+ .intro[data-expression=word] .sketch-right{transform:translate(471px,113px)}
+ .intro[data-expression=word] #intro-scene{opacity:0;transition:opacity .28s ease-out}
  .pupil{transition:transform .4s ease-out}
  .tools button,.ref{transition:background .15s,color .15s}
 }
@@ -151,3 +187,7 @@ dialog::backdrop{background:#19191566}
 }
 @media(max-width:385px){#contact{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pupil{transform:none!important}}
+
+/* Early xkcd scans have limited native resolution: do not upscale them in the gallery. */
+.xkcd-art .stage img{max-width:min(94%,var(--art-width));height:auto;width:auto;max-height:96%}
+@media(max-width:700px){.xkcd-art .stage img{max-width:min(100%,var(--art-width));max-height:none}}
