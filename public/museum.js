@@ -135,6 +135,7 @@ document.addEventListener('scroll',ev=>{
 },{capture:true,passive:true});
 viewer.addEventListener('close',()=>closeRefs());
 
+const displayLabel=w=>w.onDisplay===false?'Not on display':'';
 function caption(node,w,detail=false){
   const row=el('div','caption'), title=el('strong','',w.title);
   if(detail)title.id='detailTitle';
@@ -142,6 +143,7 @@ function caption(node,w,detail=false){
   const by=el('div','by',w.creator+' ');
   by.append(references(w,detail));
   node.replaceChildren(row,by,el('p','info',info(w)));
+  if(displayLabel(w))node.append(el('p','display-note',displayLabel(w)));
 }
 function mount(w,i){
   const figure=el('figure'), button=el('button','stage'), cap=el('figcaption');
@@ -158,7 +160,7 @@ function mount(w,i){
   caption(cap,w);
   figure.append(button,cap);
   w.node=figure;
-  w.search=normal([w.title,w.creator,w.year,w.dateLabel,w.acquired,w.alt,w.keywords,info(w),...w.links.map(l=>l[0])].join(' '));
+  w.search=normal([w.title,w.creator,w.year,w.dateLabel,w.acquired,w.alt,w.keywords,info(w),displayLabel(w),...w.links.map(l=>l[0])].join(' '));
 }
 function render(){
   closeRefs();

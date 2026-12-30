@@ -65,6 +65,8 @@ figcaption{margin-top:18px;letter-spacing:-.022em}
 .caption strong{font-weight:600;letter-spacing:-.036em}
 .by{font-size:17px;line-height:1.4;margin-top:2px;letter-spacing:-.025em}
 .info{margin-top:6px;color:var(--muted);font-size:14px;letter-spacing:-.006em;line-height:1.5;font-weight:400}
+.display-note{margin-top:5px;font-size:14px;letter-spacing:-.012em;font-weight:500;color:#454542}
+.display-note:before{content:'';display:inline-block;width:6px;height:6px;margin-right:6px;vertical-align:2px;border-radius:50%;border:1px solid #878782}
 .refs{display:inline-block;margin-left:2px;vertical-align:middle;line-height:1;text-align:left}
 .ref{display:inline-grid;place-items:center;position:relative;min-width:24px;height:23px;border-radius:15px;background:#eeeeec;color:#50504d;padding:0 6px;font-size:12px;line-height:1;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
 .ref:after{content:'';position:absolute;inset:-5px}

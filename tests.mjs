@@ -74,3 +74,12 @@ test('assets and catalogue use the same release identifier',()=>{
   assert.equal(new Set(ids).size,1);
   assert.ok(js.includes('catalogue.search=new URL(import.meta.url).search'));
 });
+test('a print can be kept online when it is off display in Porto',()=>{
+  const works=JSON.parse(readFileSync('public/collection.json'));
+  for(const w of works){
+    if('onDisplay' in w)assert.equal(typeof w.onDisplay,'boolean');
+  }
+  const resume=works.find(w=>w.id==='resume');
+  assert.equal(resume.onDisplay,false);
+  assert.ok(readFileSync('public/art/'+resume.id+'.webp').length);
+});

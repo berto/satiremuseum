@@ -600,7 +600,8 @@
     ],
     "alt": "A job interview turns on the double meaning of resume.",
     "width": 1550,
-    "height": 1550
+    "height": 1550,
+    "onDisplay": false
   },
   {
     "id": "regret-nothing",
