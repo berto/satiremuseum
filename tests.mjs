@@ -163,7 +163,7 @@ test('reference links reuse the footer arrow and sort or filter no longer has an
   assert.ok(!js.includes('has-filter')&&!css.includes('has-filter'));
 });
 
-test('catalogue captions keep date uncertainty, add ten pixels of row gap and use the exact subtitle',()=>{
+test('catalogue captions keep date uncertainty, add extra row gap and use the exact subtitle',()=>{
   const html=readFileSync('public/index.html','utf8');
   const js=readFileSync('public/museum.js','utf8');
   const css=readFileSync('public/museum.css','utf8');
@@ -176,8 +176,8 @@ test('catalogue captions keep date uncertainty, add ten pixels of row gap and us
   assert.ok(css.includes('@media(prefers-contrast:more)'));
   assert.ok(css.includes('@media(forced-colors:active)'));
   assert.ok(js.includes('original publication year unconfirmed'));
-  assert.ok(css.includes('clamp(60px,calc(5.7vw + 10px),104px)'));
-  assert.ok(css.includes('#gallery{row-gap:54px}'));
+  assert.ok(css.includes('clamp(80px,calc(5.7vw + 30px),124px)'));
+  assert.ok(css.includes('#gallery{row-gap:74px}'));
   const works=JSON.parse(readFileSync('public/collection.json'));
   assert.equal(works.find(w=>w.title==='See Ya').dateLabel,'by 2025');
   assert.equal(works.find(w=>w.title==='See Ya').year,null);
@@ -209,4 +209,15 @@ test('unverified dates display Unknown without overwriting source evidence and o
   assert.ok(css.includes('.display-note{display:inline-block;'));
   assert.ok(css.includes('border-radius:999px;background:#fae8e8;color:#8d3c42'));
   assert.ok(!css.includes('.display-note:before'));
+});
+
+
+test('artwork is displayed without a clickable viewer, leaving references and contact intact',()=>{
+  const html=readFileSync('public/index.html','utf8');
+  const js=readFileSync('public/museum.js','utf8');
+  const css=readFileSync('public/museum.css','utf8');
+  assert.ok(!html.includes('id="viewer"')&&!js.includes('openWork(')&&!css.includes('#viewer'));
+  assert.ok(js.includes("stage=el('div','stage')")&&js.includes('stage.append(image)')&&js.includes('image.alt=w.alt'));
+  assert.ok(!css.includes('cursor:zoom'));
+  assert.ok(js.includes('references(w)')&&html.includes('id="contact"')&&js.includes("contact.querySelector('.dismiss')"));
 });

@@ -52,7 +52,7 @@ brand.addEventListener('pointerleave',settle);
 reduced.addEventListener('change',settle);
 
 const tools=$('#controls'), search=$('#search'), filters=$('#filters'), query=$('#query'), options=$('#options');
-const viewer=$('#viewer'), contact=$('#contact'), grid=$('#gallery'), result=$('#results');
+const contact=$('#contact'), grid=$('#gallery'), result=$('#results');
 const sort=$('#sort');
 const collator=new Intl.Collator('en',{sensitivity:'base',numeric:true});
 const normal=str=>str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -90,7 +90,7 @@ const fields=[
   ['Year added',w=>w.acquired?.slice(0,4)||'Unknown'],
   ['Signed',w=>yesNo(w.signed)],['Numbered',w=>yesNo(w.numbered)]
 ];
-let all=[],visible=[],current=-1;
+let all=[],visible=[];
 const selects=[];
 function info(w){
   return [w.paper||'Undocumented medium',w.size,
@@ -127,12 +127,12 @@ function placeRefs(){
   list.style.left=Math.max(edge,Math.min(left,width-list.offsetWidth-edge))+'px';
   list.style.top=(up?anchor.top-gap-list.offsetHeight:anchor.bottom+gap)+'px';
 }
-function references(w,detail){
+function references(w){
   const wrap=el('span','refs'), trigger=el('button','ref',w.links.length);
   const list=el('span','sources');
   list.setAttribute('role','list');
   list.hidden=true;
-  list.id=(detail?'detail-refs-':'refs-')+w.id;
+  list.id='refs-'+w.id;
   list.setAttribute('aria-label','Sources for '+w.title);
   trigger.type='button';
   trigger.setAttribute('aria-controls',list.id);
@@ -184,7 +184,6 @@ window.addEventListener('resize',placeRefs);
 document.addEventListener('scroll',ev=>{
   if(openRefs&&ev.target!==openRefs.list)placeRefs();
 },{capture:true,passive:true});
-viewer.addEventListener('close',()=>closeRefs());
 
 const displayLabel=w=>w.onDisplay===false?'Not on display':'';
 // The catalogue keeps source-specific uncertainty; the compact label displays
@@ -205,23 +204,21 @@ function publicationLabel(w){
   label.append(visible,el('span','sr',meaning));
   return label;
 }
-function caption(node,w,detail=false){
+function caption(node,w){
   const row=el('div','caption'), title=el('strong','',w.title);
-  if(detail)title.id='detailTitle';
   row.append(title,publicationLabel(w));
   const by=el('div','by',w.creator);
   const fields=info(w).split(' · '), last=fields.pop();
   // Keep the count centred on the last piece of metadata, even on a wrapped line.
   const details=el('div','info',fields.length?fields.join(' · ')+' · ':'');
   const tail=el('span','info-tail');
-  tail.append(el('span','',last),references(w,detail));
+  tail.append(el('span','',last),references(w));
   details.append(tail);
   node.replaceChildren(row,by,details);
   if(displayLabel(w))node.append(el('p','display-note',displayLabel(w)));
 }
 function mount(w,i){
-  const figure=el('figure'), button=el('button','stage'), cap=el('figcaption');
-  button.setAttribute('aria-label','View '+w.title+' by '+w.creator);
+  const figure=el('figure'), stage=el('div','stage'), cap=el('figcaption');
   const image=el('img');
   image.width=w.width;
   image.height=w.height;
@@ -229,10 +226,9 @@ function mount(w,i){
   image.alt=w.alt;
   image.loading='lazy';
   image.src='/art/'+w.id+'.webp'+(w.id==='xkcd-duty-calls'?'?v=20261230fire':'');
-  button.append(image);
-  button.onclick=()=>openWork(visible.indexOf(w));
+  stage.append(image);
   caption(cap,w);
-  figure.append(button,cap);
+  figure.append(stage,cap);
   w.node=figure;
   w.search=normal([w.title,w.creator,w.year,w.dateLabel,w.published,w.acquired,w.alt,w.keywords,info(w),displayLabel(w),...w.links.map(l=>l[0])].join(' '));
 }
@@ -286,11 +282,6 @@ document.addEventListener('keydown',e=>{
     return;
   }
   if(document.body.classList.contains('intro')||contact.open)return;
-  if(viewer.open){
-    if(e.key==='ArrowRight')openWork(current+1);
-    if(e.key==='ArrowLeft')openWork(current-1);
-    return;
-  }
   if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.matches('input,select')){
     e.preventDefault();
     toggle($('#find'),search,true);
@@ -302,26 +293,8 @@ document.addEventListener('keydown',e=>{
     else if(!filters.hidden){toggle(options,filters,false);options.focus()}
   }
 });
-function openWork(i){
-  closeRefs();
-  if(!visible.length)return;
-  current=(i+visible.length)%visible.length;
-  const w=visible[current], img=$('#viewer img');
-  img.src=w.node.querySelector('img').src;
-  img.alt=w.alt;
-  viewer.classList.remove('zoom');
-  viewer.querySelectorAll('.step').forEach(b=>b.hidden=visible.length<2);
-  caption($('#viewer figcaption'),w,true);
-  if(!viewer.open)viewer.showModal();
-  viewer.scrollTo(0,0);
-}
-$('#viewer img').onclick=()=>viewer.classList.toggle('zoom');
-$('#prev').onclick=()=>openWork(current-1);
-$('#next').onclick=()=>openWork(current+1);
-for(const dialog of [viewer,contact]){
-  dialog.querySelector('.dismiss').onclick=()=>dialog.close();
-  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-}
+contact.querySelector('.dismiss').onclick=()=>contact.close();
+contact.addEventListener('click',e=>{if(e.target===contact)contact.close()});
 
 function loadFilters(){
   for(const [name,get] of fields){
