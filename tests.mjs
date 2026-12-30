@@ -127,10 +127,16 @@ test('intro isolates the sketched eyes, then completes with the wordmark and red
   const css=readFileSync('public/museum.css','utf8');
   assert.match(html,/id="intro-scene"/);
   assert.match(html,/id="wordmark"/);
+  assert.match(html,/id="blast-scene"/);
+  assert.match(html,/id="dot-survivors"/);
+  assert.equal((html.match(/class="rage-shard"/g)||[]).length,24);
+  assert.match(css,/--draw-delay:.35s;--plop-delay:.6s/);
+  assert.match(js,/\[700,'glance'\]/);
+  assert.match(css,/animation:fly-apart .8s/);
   for(const phase of ['draw','glance','wink','laugh','mad','enraged','blast','dots','word'])
     assert.ok(js.includes("'"+phase+"'"),phase);
-  assert.match(js,/setTimeout\(finishIntro,7000\)/);
-  assert.match(css,/rise .75s 6s/);
+  assert.match(js,/setTimeout\(finishIntro,7010\)/);
+  assert.match(css,/rise .75s 6.01s/);
   assert.match(css,/prefers-reduced-motion:reduce/);
 });
 test('Duty Calls uses the native 2x scan and the xkcd gallery has a native-size cap',()=>{

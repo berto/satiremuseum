@@ -6,7 +6,7 @@ const el = (tag, cls, text) => {
   return node;
 };
 
-// Seven-second hand-drawn entry; afterwards only the pupils respond to the pointer.
+// Hand-drawn entry; afterwards only the pupils respond to the pointer.
 const brand=$('#brand');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let gazeFrame, introTimers=[];
@@ -22,12 +22,12 @@ function startIntro(){
   if(reduced.matches){finishIntro();return}
   document.body.classList.add('intro-playing');
   introContent.forEach(node=>node.inert=true);
-  const expressions=[[0,'draw'],[1050,'glance'],[1520,'wink'],[2100,'laugh'],[2750,'mad'],[3380,'enraged'],[4660,'blast'],[5140,'dots'],[5480,'word']];
+  const expressions=[[0,'draw'],[700,'glance'],[1170,'wink'],[1750,'laugh'],[2400,'mad'],[3030,'enraged'],[4310,'blast'],[5150,'dots'],[5490,'word']];
   for(const [delay,expression] of expressions){
     if(delay===0)document.body.dataset.expression=expression;
     else introTimers.push(setTimeout(()=>document.body.dataset.expression=expression,delay));
   }
-  introTimers.push(setTimeout(finishIntro,7000));
+  introTimers.push(setTimeout(finishIntro,7010));
 }
 startIntro();
 reduced.addEventListener('change',()=>{if(reduced.matches)finishIntro()});
